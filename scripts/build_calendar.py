@@ -8,41 +8,53 @@ from bs4 import BeautifulSoup
 
 TMDB_API_KEY = os.environ.get("TMDB_API_KEY", "")
 IST = timezone(timedelta(hours=5, minutes=30))
-HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; OTTCalendarBot/1.0)"}
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/128.0.0.0 Safari/537.36"
+    )
+}
 
-# Source trust order used only when there is a tie in majority vote
 SOURCE_PRIORITY = {
     "thirasheela": 3,
     "cinebuds": 2,
     "malayalammoviehub": 1,
 }
 
-# Typical IST drop times when a site only lists a date
 DEFAULT_PLATFORM_TIMES_IST = {
-    "netflix": "12:30",      # Global Netflix drops often land ~12:30/13:30 IST (or 00:00 for regional)
+    "netflix": "12:30",
     "prime video": "00:00",
     "jiohotstar": "00:00",
     "sonyliv": "00:00",
     "zee5": "00:00",
+    "manorama max": "00:00",
     "manoramamax": "00:00",
     "sun nxt": "00:00",
     "saina play": "00:00",
 }
 
+DATE_REGEX = re.compile(
+    r"(\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{4})",
+    re.IGNORECASE,
+)
+
 
 def normalize_title(title: str) -> str:
-    """Normalize titles so slight formatting differences still match across sites."""
-    cleaned = re.sub(r"\(\d{4}\)", "", title.lower())
+    cleaned = re.sub(r"\([^)]*\)", "", title.lower())
     cleaned = re.sub(r"[^a-z0-9\s]", "", cleaned)
     return re.sub(r"\s+", " ", cleaned).strip()
 
 
-def parse_date(raw: str) -> str | None:
-    """Convert common date strings into YYYY-MM-DD."""
-    raw = raw.strip()
-    for fmt in ("%Y-%m-%d", "%d %b %Y", "%d %B %Y", "%b %d, %Y", "%B %d, %Y", "%d-%m-%Y", "%d/%m/%Y"):
+def extract_date(raw: str) -> str | None:
+    """Pull a date like '25 Dec 2026' or '25 December 2026' out of noisy text."""
+    match = DATE_REGEX.search(raw)
+    if not match:
+        return None
+    date_part = match.group(1)
+    for fmt in ("%d %B %Y", "%d %b %Y"):
         try:
-            return datetime.strptime(raw, fmt).strftime("%Y-%m-%d")
+            return datetime.strptime(date_part, fmt).strftime("%Y-%m-%d")
         except ValueError:
             continue
     return None
@@ -57,75 +69,97 @@ def default_time_for_platform(platform: str) -> str:
 
 
 # ---------------------------------------------------------------------------
-# 1. Source Fetchers (Update CSS selectors if a site changes its HTML layout)
+# 1. Source Fetchers
 # ---------------------------------------------------------------------------
 def fetch_cinebuds() -> list[dict]:
     items = []
+    url = "https://cinebuds.com/malayalam-movies-ott-release-dates/"
     try:
-        r = requests.get("https://cinebuds.com/ott-release-dates/", headers=HEADERS, timeout=20)
+        r = requests.get(url, headers=HEADERS, timeout=20)
         r.raise_for_status()
         soup = BeautifulSoup(r.text, "html.parser")
         for row in soup.select("table tr"):
             cols = [c.get_text(" ", strip=True) for c in row.find_all("td")]
-            if len(cols) >= 4:
-                date_str, title, language, platform = cols[0], cols[1], cols[2], cols[3]
-                if "malayalam" in language.lower():
-                    parsed = parse_date(date_str)
-                    if parsed and title:
-                        items.append({
-                            "title": title,
-                            "release_date": parsed,
-                            "platform": platform,
-                            "source": "cinebuds",
-                        })
+            if len(cols) >= 3:
+                title, platform, date_raw = cols[0], cols[1], cols[2]
+                parsed = extract_date(date_raw)
+                if parsed and title and platform:
+                    items.append({
+                        "title": title.strip(),
+                        "release_date": parsed,
+                        "platform": platform.strip(),
+                        "source": "cinebuds",
+                    })
     except Exception as e:
         print(f"[warn] cinebuds fetch failed: {e}")
+    print(f"[info] cinebuds found {len(items)} items")
     return items
 
 
 def fetch_thirasheela() -> list[dict]:
     items = []
+    url = "https://thirasheela.com/releases/ott"
     try:
-        r = requests.get("https://thirasheela.com/releases/ott", headers=HEADERS, timeout=20)
+        r = requests.get(url, headers=HEADERS, timeout=20)
         r.raise_for_status()
         soup = BeautifulSoup(r.text, "html.parser")
         for row in soup.select("table tr"):
             cols = [c.get_text(" ", strip=True) for c in row.find_all("td")]
             if len(cols) >= 3:
-                title, date_str, platform = cols[0], cols[1], cols[2]
-                parsed = parse_date(date_str)
-                if parsed and title:
-                    items.append({
-                        "title": title,
-                        "release_date": parsed,
-                        "platform": platform,
-                        "source": "thirasheela",
-                    })
+                # Find whichever column contains the date
+                parsed = None
+                date_idx = -1
+                for i, col in enumerate(cols):
+                    d = extract_date(col)
+                    if d:
+                        parsed = d
+                        date_idx = i
+                        break
+                if parsed and date_idx >= 2:
+                    title = re.sub(r"\b(Coming|Released|Confirmed|Expected)\b", "", cols[0], flags=re.I).strip()
+                    platform = cols[1].strip()
+                    if title and platform:
+                        items.append({
+                            "title": title,
+                            "release_date": parsed,
+                            "platform": platform,
+                            "source": "thirasheela",
+                        })
     except Exception as e:
         print(f"[warn] thirasheela fetch failed: {e}")
+    print(f"[info] thirasheela found {len(items)} items")
     return items
 
 
 def fetch_malayalammoviehub() -> list[dict]:
     items = []
+    url = "https://www.malayalammoviehub.com/"
     try:
-        r = requests.get("https://www.malayalammoviehub.com/", headers=HEADERS, timeout=20)
+        r = requests.get(url, headers=HEADERS, timeout=20)
         r.raise_for_status()
         soup = BeautifulSoup(r.text, "html.parser")
         for row in soup.select("table tr"):
             cols = [c.get_text(" ", strip=True) for c in row.find_all("td")]
             if len(cols) >= 3:
-                title, platform, date_str = cols[0], cols[1], cols[2]
-                parsed = parse_date(date_str)
-                if parsed and title:
-                    items.append({
-                        "title": title,
-                        "release_date": parsed,
-                        "platform": platform,
-                        "source": "malayalammoviehub",
-                    })
+                parsed = None
+                for col in cols:
+                    d = extract_date(col)
+                    if d:
+                        parsed = d
+                        break
+                if parsed:
+                    title = cols[0].strip()
+                    platform = cols[1].strip()
+                    if title and platform:
+                        items.append({
+                            "title": title,
+                            "release_date": parsed,
+                            "platform": platform,
+                            "source": "malayalammoviehub",
+                        })
     except Exception as e:
         print(f"[warn] malayalammoviehub fetch failed: {e}")
+    print(f"[info] malayalammoviehub found {len(items)} items")
     return items
 
 
@@ -138,7 +172,6 @@ def pick_best(values_with_source: list[tuple[str, str]]) -> str:
     tied = [val for val, c in counts.items() if c == max_votes]
     if len(tied) == 1:
         return tied[0]
-    # Tie-breaker: highest SOURCE_PRIORITY wins
     best_val, best_score = tied[0], -1
     for val, src in values_with_source:
         if val in tied:
@@ -203,11 +236,18 @@ def enrich_with_tmdb(movie: dict) -> dict:
         tmdb_id = top["id"]
         movie["tmdb_id"] = tmdb_id
         movie["overview"] = top.get("overview", "")
-        movie["poster_url"] = f"https://image.tmdb.org/t/p/w500{top['poster_path']}" if top.get("poster_path") else None
-        movie["backdrop_url"] = f"https://image.tmdb.org/t/p/w780{top['backdrop_path']}" if top.get("backdrop_path") else None
+        movie["poster_url"] = (
+            f"https://image.tmdb.org/t/p/w500{top['poster_path']}"
+            if top.get("poster_path")
+            else None
+        )
+        movie["backdrop_url"] = (
+            f"https://image.tmdb.org/t/p/w780{top['backdrop_path']}"
+            if top.get("backdrop_path")
+            else None
+        )
         movie["rating"] = top.get("vote_average")
 
-        # Fetch YouTube trailer if available
         videos = requests.get(
             f"https://api.themoviedb.org/3/movie/{tmdb_id}/videos",
             params={"api_key": TMDB_API_KEY},
@@ -233,7 +273,6 @@ def main():
 
     merged = merge_consensus(raw)
 
-    # Apply manual_overrides.json (always wins)
     if os.path.exists("manual_overrides.json"):
         with open("manual_overrides.json", "r", encoding="utf-8") as f:
             overrides = json.load(f)
@@ -256,7 +295,7 @@ def main():
         movie["availability"] = "streaming" if movie["release_date"] <= today_ist else "upcoming"
         results.append(enrich_with_tmdb(movie))
 
-    results.sort(key=lambda x: x["release_date"])
+    results.sort(key=lambda x: x["release_date"], reverse=True)
 
     output = {
         "updated_at_ist": datetime.now(IST).isoformat(),

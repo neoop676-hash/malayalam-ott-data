@@ -1,0 +1,115 @@
+{
+  "year": 2027,
+  "updated_at_ist": "2026-12-27T23:03:36.522757+05:30",
+  "total_movies": 5,
+  "movies": [
+    {
+      "id": "dada",
+      "title": "Dada",
+      "language": "Tamil",
+      "dubbed_languages": [
+        "Telugu"
+      ],
+      "release_date": "2027-01-14",
+      "release_time_ist": "00:00",
+      "platform": "Telugu Also in Tamil",
+      "status": "expected",
+      "confidence": "medium",
+      "sources": [
+        "cinebuds"
+      ],
+      "source_count": 1,
+      "availability": "upcoming",
+      "tmdb_id": 1494621,
+      "overview": "A stylish and uncompromising underworld don aggressively conquers the lawless Mumbai streets, weaponizing his fierce trademark justice to systematically dismantle a lethal corporate criminal syndicate.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/uE3exzMcZxMW4ExaeQH4sdUCLnO.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w780/exuq2mg08YKcQnYp8dslj6P4VnK.jpg",
+      "rating": 0.0
+    },
+    {
+      "id": "idupu-kayitham",
+      "title": "Idupu Kayitham",
+      "language": "Telugu",
+      "dubbed_languages": [],
+      "release_date": "2027-01-08",
+      "release_time_ist": "00:00",
+      "platform": "Telugu",
+      "status": "expected",
+      "confidence": "medium",
+      "sources": [
+        "cinebuds"
+      ],
+      "source_count": 1,
+      "availability": "upcoming",
+      "tmdb_id": 1619638,
+      "overview": "Seenu and Srilatha's arranged marriage in a Telangana village blossoms into love, until misunderstandings push them towards an Idupu Kayitham, the divorce paper.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/obRjpzvsDQFgYrlOh9H1cpl5RKT.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w780/zFDQm0fgdYpTj4deSfBmdgQ5Mq8.jpg",
+      "rating": 6.5,
+      "trailer_url": "https://www.youtube.com/watch?v=OXzG2r75T7I"
+    },
+    {
+      "id": "alias-rukmini",
+      "title": "Alias Rukmini",
+      "language": "Telugu",
+      "dubbed_languages": [],
+      "release_date": "2027-01-01",
+      "release_time_ist": "00:00",
+      "platform": "Telugu",
+      "status": "expected",
+      "confidence": "medium",
+      "sources": [
+        "cinebuds"
+      ],
+      "source_count": 1,
+      "availability": "upcoming",
+      "tmdb_id": 1713050,
+      "overview": "Krishna writes edgy and raunchy books under his wife Rukmini's name as a pseudonym, concealing his identity as the true author behind the provocative novels.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/sbm8Rcs9ba0jVO7eAB0efNq6qMi.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w780/zM8b3Zq2dAswk4kpGYvG9Y2A0Bb.jpg",
+      "rating": 6.0
+    },
+    {
+      "id": "mayan-chapter-1",
+      "title": "Mayan : Chapter 1",
+      "language": "Malayalam",
+      "dubbed_languages": [],
+      "release_date": "2027-01-01",
+      "release_time_ist": "00:00",
+      "platform": "Malayalam",
+      "status": "expected",
+      "confidence": "medium",
+      "sources": [
+        "cinebuds"
+      ],
+      "source_count": 1,
+      "availability": "upcoming",
+      "tmdb_id": 1654912,
+      "overview": "Jeson, a struggling police officer investigates a mysterious case and must confront reverse worshippers who travel through society's dark paths.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/fuJCtKp5eoNNJR00mzrxKXVAOFZ.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w780/osNn5MDd1UjBuxYuaLNITPiurIK.jpg",
+      "rating": 6.7
+    },
+    {
+      "id": "mayan",
+      "title": "Mayan",
+      "language": "Malayalam",
+      "dubbed_languages": [],
+      "release_date": "2027-01-01",
+      "release_time_ist": "00:00",
+      "platform": "JioHotstar",
+      "status": "expected",
+      "confidence": "medium",
+      "sources": [
+        "thirasheela"
+      ],
+      "source_count": 1,
+      "availability": "upcoming",
+      "tmdb_id": 1654912,
+      "overview": "Jeson, a struggling police officer investigates a mysterious case and must confront reverse worshippers who travel through society's dark paths.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/fuJCtKp5eoNNJR00mzrxKXVAOFZ.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w780/osNn5MDd1UjBuxYuaLNITPiurIK.jpg",
+      "rating": 6.7
+    }
+  ]
+}

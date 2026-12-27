@@ -1,6 +1,6 @@
 {
-  "updated_at_ist": "2026-12-27T22:50:47.197000+05:30",
-  "total_movies": 63,
+  "updated_at_ist": "2026-12-27T23:03:36.522757+05:30",
+  "total_movies": 61,
   "movies": [
     {
       "id": "dada",
@@ -1333,49 +1333,6 @@
       "poster_url": "https://image.tmdb.org/t/p/w500/tstbYLdvaL7gxlMDfyxIcfa03e2.jpg",
       "backdrop_url": null,
       "rating": 0.0
-    },
-    {
-      "id": "dorothy",
-      "title": "Dorothy",
-      "language": "Malayalam",
-      "dubbed_languages": [],
-      "release_date": "2026-10-23",
-      "release_time_ist": "12:30",
-      "platform": "Netflix",
-      "status": "expected",
-      "confidence": "medium",
-      "sources": [
-        "thirasheela"
-      ],
-      "source_count": 1,
-      "availability": "streaming",
-      "tmdb_id": 1578079,
-      "overview": "In rural Tamil Nadu, two inseparable childhood friends navigate a world shaped by caste, violence and toxic masculinity, until a compassionate woman enters their lives and quietly challenges the social order around them.",
-      "poster_url": "https://image.tmdb.org/t/p/w500/o3r5DmWhOKdFmeIUoRJj4CvCqOP.jpg",
-      "backdrop_url": "https://image.tmdb.org/t/p/w780/wlJmF47IHYwzVpG1qA6aYA0UHj.jpg",
-      "rating": 7.896,
-      "trailer_url": "https://www.youtube.com/watch?v=jcBG6U5iX8Y"
-    },
-    {
-      "id": "officer-on-duty",
-      "title": "Officer On Duty",
-      "language": "Malayalam",
-      "dubbed_languages": [],
-      "release_date": "2025-03-20",
-      "release_time_ist": "12:30",
-      "platform": "Netflix",
-      "status": "expected",
-      "confidence": "medium",
-      "sources": [
-        "thirasheela"
-      ],
-      "source_count": 1,
-      "availability": "streaming",
-      "tmdb_id": 1281091,
-      "overview": "A demoted police inspector investigates a counterfeit jewelry racket, becoming entangled in a dangerous web of crime that puts his life at stake.",
-      "poster_url": "https://image.tmdb.org/t/p/w500/ucwirgaK4v9ylQyDkwoXJtDIlf7.jpg",
-      "backdrop_url": "https://image.tmdb.org/t/p/w780/wBuDEg4hA6dtF96Wiqx0E26HhNd.jpg",
-      "rating": 7.0
     }
   ]
 }

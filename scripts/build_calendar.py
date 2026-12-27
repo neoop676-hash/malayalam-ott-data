@@ -17,8 +17,8 @@ HEADERS = {
 }
 
 SOURCE_PRIORITY = {
-    "thirasheela": 3,
-    "cinebuds": 2,
+    "cinebuds": 3,
+    "thirasheela": 2,
     "malayalammoviehub": 1,
 }
 
@@ -32,10 +32,36 @@ DEFAULT_PLATFORM_TIMES_IST = {
     "manoramamax": "00:00",
     "sun nxt": "00:00",
     "saina play": "00:00",
+    "aha": "00:00",
+    "lionsgate play": "00:00",
+}
+
+KNOWN_LANGUAGES = [
+    "Malayalam",
+    "Tamil",
+    "Telugu",
+    "Hindi",
+    "Kannada",
+    "English",
+    "Bengali",
+    "Marathi",
+    "Punjabi",
+]
+
+LANGUAGE_TO_TMDB = {
+    "malayalam": "ml",
+    "tamil": "ta",
+    "telugu": "te",
+    "hindi": "hi",
+    "kannada": "kn",
+    "english": "en",
+    "bengali": "bn",
+    "marathi": "mr",
+    "punjabi": "pa",
 }
 
 DATE_REGEX = re.compile(
-    r"(\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{4})",
+    r"(\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*(?:\s+\d{4})?)",
     re.IGNORECASE,
 )
 
@@ -47,17 +73,36 @@ def normalize_title(title: str) -> str:
 
 
 def extract_date(raw: str) -> str | None:
-    """Pull a date like '25 Dec 2026' or '25 December 2026' out of noisy text."""
+    """Pull a date like '25 Dec 2026' or '1 Jan' out of noisy text."""
     match = DATE_REGEX.search(raw)
     if not match:
         return None
     date_part = match.group(1)
+    has_year = bool(re.search(r"\d{4}", date_part))
+    if not has_year:
+        now = datetime.now(IST)
+        year = now.year
+        # If it's Dec and the listed date is Jan, assume next year
+        if now.month >= 11 and re.search(r"\bJan\b", date_part, re.I):
+            year += 1
+        date_part = f"{date_part} {year}"
     for fmt in ("%d %B %Y", "%d %b %Y"):
         try:
             return datetime.strptime(date_part, fmt).strftime("%Y-%m-%d")
         except ValueError:
             continue
     return None
+
+
+def detect_languages(text: str, default: str = "Unknown") -> tuple[str, list[str]]:
+    """Return (primary_language, dubbed_languages) from a text snippet."""
+    found = []
+    for lang in KNOWN_LANGUAGES:
+        if re.search(rf"\b{lang}\b", text, re.IGNORECASE):
+            found.append(lang)
+    if not found:
+        return default, []
+    return found[0], found[1:]
 
 
 def default_time_for_platform(platform: str) -> str:
@@ -69,11 +114,11 @@ def default_time_for_platform(platform: str) -> str:
 
 
 # ---------------------------------------------------------------------------
-# 1. Source Fetchers
+# 1. Source Fetchers (All Languages)
 # ---------------------------------------------------------------------------
 def fetch_cinebuds() -> list[dict]:
     items = []
-    url = "https://cinebuds.com/malayalam-movies-ott-release-dates/"
+    url = "https://cinebuds.com/ott-release-dates/"
     try:
         r = requests.get(url, headers=HEADERS, timeout=20)
         r.raise_for_status()
@@ -81,15 +126,22 @@ def fetch_cinebuds() -> list[dict]:
         for row in soup.select("table tr"):
             cols = [c.get_text(" ", strip=True) for c in row.find_all("td")]
             if len(cols) >= 3:
-                title, platform, date_raw = cols[0], cols[1], cols[2]
+                date_raw, title_raw, platform_raw = cols[0], cols[1], cols[2]
                 parsed = extract_date(date_raw)
-                if parsed and title and platform:
-                    items.append({
-                        "title": title.strip(),
-                        "release_date": parsed,
-                        "platform": platform.strip(),
-                        "source": "cinebuds",
-                    })
+                if parsed and title_raw and platform_raw:
+                    # Extract language from title cell if present ("Also in ...")
+                    primary_lang, dubs = detect_languages(f"{title_raw} {platform_raw}", default="Unknown")
+                    title = re.sub(r"Also in .*", "", title_raw, flags=re.I).strip()
+                    title = re.sub(r"\b(Malayalam|Tamil|Telugu|Hindi|Kannada|English)\b", "", title, flags=re.I).strip(" -·,")
+                    if title:
+                        items.append({
+                            "title": title,
+                            "release_date": parsed,
+                            "platform": platform_raw.strip(),
+                            "language": primary_lang,
+                            "dubbed_languages": dubs,
+                            "source": "cinebuds",
+                        })
     except Exception as e:
         print(f"[warn] cinebuds fetch failed: {e}")
     print(f"[info] cinebuds found {len(items)} items")
@@ -106,7 +158,6 @@ def fetch_thirasheela() -> list[dict]:
         for row in soup.select("table tr"):
             cols = [c.get_text(" ", strip=True) for c in row.find_all("td")]
             if len(cols) >= 3:
-                # Find whichever column contains the date
                 parsed = None
                 date_idx = -1
                 for i, col in enumerate(cols):
@@ -116,6 +167,8 @@ def fetch_thirasheela() -> list[dict]:
                         date_idx = i
                         break
                 if parsed and date_idx >= 2:
+                    row_text = " ".join(cols)
+                    primary_lang, dubs = detect_languages(row_text, default="Malayalam")
                     title = re.sub(r"\b(Coming|Released|Confirmed|Expected)\b", "", cols[0], flags=re.I).strip()
                     platform = cols[1].strip()
                     if title and platform:
@@ -123,6 +176,8 @@ def fetch_thirasheela() -> list[dict]:
                             "title": title,
                             "release_date": parsed,
                             "platform": platform,
+                            "language": primary_lang,
+                            "dubbed_languages": dubs,
                             "source": "thirasheela",
                         })
     except Exception as e:
@@ -155,6 +210,8 @@ def fetch_malayalammoviehub() -> list[dict]:
                             "title": title,
                             "release_date": parsed,
                             "platform": platform,
+                            "language": "Malayalam",
+                            "dubbed_languages": [],
                             "source": "malayalammoviehub",
                         })
     except Exception as e:
@@ -194,11 +251,16 @@ def merge_consensus(raw_items: list[dict]) -> dict[str, dict]:
         best_title = pick_best([(e["title"], e["source"]) for e in entries])
         best_date = pick_best([(e["release_date"], e["source"]) for e in entries])
         best_platform = pick_best([(e["platform"], e["source"]) for e in entries])
+        known_langs = [(e["language"], e["source"]) for e in entries if e["language"] != "Unknown"]
+        best_language = pick_best(known_langs) if known_langs else "Unknown"
+        dubs = sorted({d for e in entries for d in e.get("dubbed_languages", []) if d != best_language})
 
         confidence = "high" if len(sources) >= 2 else "medium"
         merged[key] = {
             "id": key.replace(" ", "-"),
             "title": best_title,
+            "language": best_language,
+            "dubbed_languages": dubs,
             "release_date": best_date,
             "release_time_ist": default_time_for_platform(best_platform),
             "platform": best_platform,
@@ -211,20 +273,24 @@ def merge_consensus(raw_items: list[dict]) -> dict[str, dict]:
 
 
 # ---------------------------------------------------------------------------
-# 3. TMDB Enrichment
+# 3. TMDB Enrichment (Language-Aware)
 # ---------------------------------------------------------------------------
 def enrich_with_tmdb(movie: dict) -> dict:
     if not TMDB_API_KEY:
         return movie
     try:
+        params = {
+            "api_key": TMDB_API_KEY,
+            "query": movie["title"],
+            "region": "IN",
+        }
+        lang_code = LANGUAGE_TO_TMDB.get(movie.get("language", "").lower())
+        if lang_code:
+            params["with_original_language"] = lang_code
+
         search = requests.get(
             "https://api.themoviedb.org/3/search/movie",
-            params={
-                "api_key": TMDB_API_KEY,
-                "query": movie["title"],
-                "with_original_language": "ml",
-                "region": "IN",
-            },
+            params=params,
             timeout=15,
         )
         search.raise_for_status()
@@ -247,6 +313,11 @@ def enrich_with_tmdb(movie: dict) -> dict:
             else None
         )
         movie["rating"] = top.get("vote_average")
+
+        # Fill in language from TMDB if scraper couldn't detect it
+        if movie.get("language") == "Unknown" and top.get("original_language"):
+            reverse_map = {v: k.title() for k, v in LANGUAGE_TO_TMDB.items()}
+            movie["language"] = reverse_map.get(top["original_language"], "Unknown")
 
         videos = requests.get(
             f"https://api.themoviedb.org/3/movie/{tmdb_id}/videos",
@@ -286,6 +357,7 @@ def main():
                     "confidence": "high",
                     "sources": ["manual"],
                     "source_count": 1,
+                    "dubbed_languages": [],
                     **ov,
                 }
 

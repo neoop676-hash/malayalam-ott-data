@@ -30,10 +30,10 @@ jobs:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: python scripts/build_calendar.py
 
-      - name: Commit updated releases.json
+      - name: Commit updated releases.json and yearly archives
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add releases.json
-          git diff --cached --quiet || git commit -m "chore: update releases.json [skip ci]"
+          git add releases.json data/
+          git diff --cached --quiet || git commit -m "chore: update releases and yearly data [skip ci]"
           git push

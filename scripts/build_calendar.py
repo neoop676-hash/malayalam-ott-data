@@ -73,7 +73,6 @@ def normalize_title(title: str) -> str:
 
 
 def extract_date(raw: str) -> str | None:
-    """Pull a date like '25 Dec 2026' or '1 Jan' out of noisy text."""
     match = DATE_REGEX.search(raw)
     if not match:
         return None
@@ -82,7 +81,6 @@ def extract_date(raw: str) -> str | None:
     if not has_year:
         now = datetime.now(IST)
         year = now.year
-        # If it's Dec and the listed date is Jan, assume next year
         if now.month >= 11 and re.search(r"\bJan\b", date_part, re.I):
             year += 1
         date_part = f"{date_part} {year}"
@@ -95,7 +93,6 @@ def extract_date(raw: str) -> str | None:
 
 
 def detect_languages(text: str, default: str = "Unknown") -> tuple[str, list[str]]:
-    """Return (primary_language, dubbed_languages) from a text snippet."""
     found = []
     for lang in KNOWN_LANGUAGES:
         if re.search(rf"\b{lang}\b", text, re.IGNORECASE):
@@ -129,7 +126,6 @@ def fetch_cinebuds() -> list[dict]:
                 date_raw, title_raw, platform_raw = cols[0], cols[1], cols[2]
                 parsed = extract_date(date_raw)
                 if parsed and title_raw and platform_raw:
-                    # Extract language from title cell if present ("Also in ...")
                     primary_lang, dubs = detect_languages(f"{title_raw} {platform_raw}", default="Unknown")
                     title = re.sub(r"Also in .*", "", title_raw, flags=re.I).strip()
                     title = re.sub(r"\b(Malayalam|Tamil|Telugu|Hindi|Kannada|English)\b", "", title, flags=re.I).strip(" -·,")
@@ -314,7 +310,6 @@ def enrich_with_tmdb(movie: dict) -> dict:
         )
         movie["rating"] = top.get("vote_average")
 
-        # Fill in language from TMDB if scraper couldn't detect it
         if movie.get("language") == "Unknown" and top.get("original_language"):
             reverse_map = {v: k.title() for k, v in LANGUAGE_TO_TMDB.items()}
             movie["language"] = reverse_map.get(top["original_language"], "Unknown")
@@ -334,7 +329,7 @@ def enrich_with_tmdb(movie: dict) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# 4. Main Runner
+# 4. Main Runner (Saves lightweight releases.json + auto data/YYYY.json)
 # ---------------------------------------------------------------------------
 def main():
     raw = []
@@ -361,7 +356,8 @@ def main():
                     **ov,
                 }
 
-    today_ist = datetime.now(IST).strftime("%Y-%m-%d")
+    now_ist = datetime.now(IST)
+    today_ist = now_ist.strftime("%Y-%m-%d")
     results = []
     for movie in merged.values():
         movie["availability"] = "streaming" if movie["release_date"] <= today_ist else "upcoming"
@@ -369,15 +365,55 @@ def main():
 
     results.sort(key=lambda x: x["release_date"], reverse=True)
 
-    output = {
-        "updated_at_ist": datetime.now(IST).isoformat(),
-        "total_movies": len(results),
-        "movies": results,
-    }
-
+    # 1. Lightweight releases.json (upcoming + last 60 days)
+    cutoff = (now_ist - timedelta(days=60)).strftime("%Y-%m-%d")
+    active = [m for m in results if m["release_date"] >= cutoff]
     with open("releases.json", "w", encoding="utf-8") as f:
-        json.dump(output, f, indent=2, ensure_ascii=False)
-    print(f"Saved {len(results)} movies to releases.json")
+        json.dump(
+            {
+                "updated_at_ist": now_ist.isoformat(),
+                "total_movies": len(active),
+                "movies": active,
+            },
+            f,
+            indent=2,
+            ensure_ascii=False,
+        )
+
+    # 2. Auto-create & merge into data/YYYY.json for each year
+    os.makedirs("data", exist_ok=True)
+    by_year = defaultdict(list)
+    for m in results:
+        year = m["release_date"][:4]
+        by_year[year].append(m)
+
+    for year, year_movies in by_year.items():
+        path = os.path.join("data", f"{year}.json")
+        existing = {}
+        if os.path.exists(path):
+            with open(path, "r", encoding="utf-8") as f:
+                for old_m in json.load(f).get("movies", []):
+                    existing[old_m["id"]] = old_m
+
+        # Merge new movies into existing archive (never wipes old titles)
+        for m in year_movies:
+            existing[m["id"]] = m
+
+        merged_year = sorted(existing.values(), key=lambda x: x["release_date"], reverse=True)
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(
+                {
+                    "year": int(year),
+                    "updated_at_ist": now_ist.isoformat(),
+                    "total_movies": len(merged_year),
+                    "movies": merged_year,
+                },
+                f,
+                indent=2,
+                ensure_ascii=False,
+            )
+
+    print(f"Saved {len(active)} active movies to releases.json and updated years: {sorted(by_year.keys())}")
 
 
 if __name__ == "__main__":

@@ -62,6 +62,7 @@ LANGUAGE_TO_TMDB = {
 }
 
 TMDB_TO_LANGUAGE = {v: k.title() for k, v in LANGUAGE_TO_TMDB.items()}
+VALID_INDIAN_AND_EN_LANGS = set(LANGUAGE_TO_TMDB.values())
 
 DATE_REGEX = re.compile(
     r"(\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*(?:\s+\d{4})?)",
@@ -73,8 +74,22 @@ SERIES_TAG_RE = re.compile(r"\(\s*series\s*\)", re.IGNORECASE)
 
 def normalize_title(title: str) -> str:
     cleaned = re.sub(r"\([^)]*\)", "", title.lower())
-    cleaned = re.sub(r"[^a-z0-9\s]", "", cleaned)
+    cleaned = re.sub(r"[^a-z0-9\s]", " ", cleaned)
     return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def dates_close(d1: str | None, d2: str | None, max_days: int = 2) -> bool:
+    """Return True if two YYYY-MM-DD dates are equal or within max_days of each other."""
+    if not d1 or not d2:
+        return d1 == d2
+    if d1 == d2:
+        return True
+    try:
+        dt1 = datetime.strptime(d1, "%Y-%m-%d")
+        dt2 = datetime.strptime(d2, "%Y-%m-%d")
+        return abs((dt1 - dt2).days) <= max_days
+    except ValueError:
+        return False
 
 
 def clean_scraped_title(raw_title: str) -> tuple[str, str]:
@@ -90,7 +105,6 @@ def clean_scraped_title(raw_title: str) -> tuple[str, str]:
         title,
         flags=re.IGNORECASE,
     )
-    # Remove duplicated single-letter badge prefix (e.g., "R Raathiri" -> "Raathiri")
     title = DUPLICATED_INITIAL_RE.sub("", title.strip())
     title = re.sub(r"\s+", " ", title).strip(" -·,:")
     return title, media_type
@@ -167,7 +181,6 @@ def fetch_cinebuds() -> list[dict]:
             if not parsed or not title_raw:
                 continue
 
-            # If there is a 4th column, Cinebuds often puts Language in cols[2] and Platform in cols[3]
             platform_raw = cols[3] if len(cols) >= 4 else cols[2]
             platform = sanitize_platform(platform_raw)
 
@@ -322,8 +335,36 @@ def merge_consensus(raw_items: list[dict]) -> dict[str, dict]:
 
 
 # ---------------------------------------------------------------------------
-# 3. TMDB Enrichment (Validated by Language + Release Year)
+# 3. TMDB Enrichment (2-Pass: Exact Lang+Year -> Fallback Pan-India/EN+Year)
 # ---------------------------------------------------------------------------
+def _pick_tmdb_candidate(results: list[dict], expected_lang: str | None, expected_year: int | None) -> dict | None:
+    """
+    Pass 1: Exact original_language + year (+/- 1)
+    Pass 2: Any Indian or English original_language + year (+/- 1)
+            (Fixes dubbed pan-India releases like Ramayana, Jailer 2, Fall 2: Deadpoint,
+             while still blocking unrelated foreign films like Hungarian tmdb_id 17780.)
+    """
+    valid_by_year = []
+    for cand in results:
+        cand_date = cand.get("release_date") or cand.get("first_air_date") or ""
+        cand_year = int(cand_date[:4]) if len(cand_date) >= 4 else None
+        if expected_year is None or cand_year is None or abs(cand_year - expected_year) <= 1:
+            valid_by_year.append(cand)
+
+    # Pass 1: exact language match
+    if expected_lang:
+        for cand in valid_by_year:
+            if cand.get("original_language") == expected_lang:
+                return cand
+
+    # Pass 2: pan-India or English release within the same release window
+    for cand in valid_by_year:
+        if cand.get("original_language") in VALID_INDIAN_AND_EN_LANGS:
+            return cand
+
+    return None
+
+
 def enrich_with_tmdb(movie: dict) -> dict:
     if not TMDB_API_KEY:
         return movie
@@ -342,23 +383,24 @@ def enrich_with_tmdb(movie: dict) -> dict:
             timeout=15,
         )
         search.raise_for_status()
-        results = search.json().get("results", [])
+        top = _pick_tmdb_candidate(search.json().get("results", []), expected_lang, expected_year)
 
-        top = None
-        for cand in results:
-            cand_lang = cand.get("original_language")
-            cand_date = cand.get("release_date") or cand.get("first_air_date") or ""
-            cand_year = int(cand_date[:4]) if len(cand_date) >= 4 else None
-
-            lang_ok = (expected_lang is None) or (cand_lang == expected_lang)
-            year_ok = (
-                expected_year is None
-                or cand_year is None
-                or abs(cand_year - expected_year) <= 1
+        # If a movie query fails, try TV endpoint once (and vice versa) for mis-tagged series
+        if not top:
+            alt_endpoint = "movie" if endpoint == "tv" else "tv"
+            alt_search = requests.get(
+                f"https://api.themoviedb.org/3/search/{alt_endpoint}",
+                params={
+                    "api_key": TMDB_API_KEY,
+                    "query": movie["title"],
+                    "region": "IN",
+                },
+                timeout=15,
             )
-            if lang_ok and year_ok:
-                top = cand
-                break
+            if alt_search.ok:
+                top = _pick_tmdb_candidate(alt_search.json().get("results", []), expected_lang, expected_year)
+                if top:
+                    endpoint = alt_endpoint
 
         if not top:
             return movie
@@ -395,79 +437,81 @@ def enrich_with_tmdb(movie: dict) -> dict:
     return movie
 
 
-def deduplicate_by_tmdb(results: list[dict]) -> list[dict]:
-    """Merge duplicate entries that resolved to the same (tmdb_id, release_date)."""
-    deduped = {}
-    passthrough = []
-    for m in results:
-        tid = m.get("tmdb_id")
-        if not tid:
-            passthrough.append(m)
-            continue
-        key = (tid, m.get("release_date"))
-        if key not in deduped:
-            deduped[key] = m
-        else:
-            existing = deduped[key]
-            existing["sources"] = sorted(set(existing.get("sources", []) + m.get("sources", [])))
-            existing["source_count"] = len(existing["sources"])
-            if existing["source_count"] >= 2:
-                existing["confidence"] = "high"
-                existing["status"] = "confirmed"
-            if not existing.get("platform") and m.get("platform"):
-                existing["platform"] = m["platform"]
-            if not existing.get("poster_url") and m.get("poster_url"):
-                existing["poster_url"] = m["poster_url"]
-            if not existing.get("backdrop_url") and m.get("backdrop_url"):
-                existing["backdrop_url"] = m["backdrop_url"]
-            if not existing.get("trailer_url") and m.get("trailer_url"):
-                existing["trailer_url"] = m["trailer_url"]
-    return list(deduped.values()) + passthrough
+# ---------------------------------------------------------------------------
+# 4. Unified Deduplication (TMDB ID + Exact/Prefix/Substring within +/- 2 days)
+# ---------------------------------------------------------------------------
+def merge_into(target: dict, other: dict) -> None:
+    """Merge metadata from `other` into `target` in place without dropping valid fields."""
+    target["sources"] = sorted(set(target.get("sources", []) + other.get("sources", [])))
+    target["source_count"] = len(target["sources"])
+    if target["source_count"] >= 2:
+        target["confidence"] = "high"
+        target["status"] = "confirmed"
+
+    for field in ("platform", "poster_url", "backdrop_url", "trailer_url", "tmdb_id", "overview", "rating"):
+        if not target.get(field) and other.get(field):
+            target[field] = other[field]
+
+    other_lang = other.get("language")
+    target_lang = target.get("language")
+    dubs = set(target.get("dubbed_languages", [])) | set(other.get("dubbed_languages", []))
+    if other_lang and other_lang not in ("Unknown", target_lang):
+        dubs.add(other_lang)
+    dubs.discard(target_lang)
+    target["dubbed_languages"] = sorted(dubs)
 
 
-def deduplicate_by_title_prefix(results: list[dict]) -> list[dict]:
-    """Merge entries on the same release_date when one normalized title starts with the other."""
+def deduplicate_entries(results: list[dict]) -> list[dict]:
+    """Deduplicate by (tmdb_id, +/-2 days) and by normalized title containment (+/-2 days)."""
     results.sort(
         key=lambda m: (
             bool(m.get("tmdb_id")),
             bool(m.get("poster_url")),
             bool(m.get("platform")),
+            m.get("source_count", 1),
             len(m.get("title", "")),
         ),
         reverse=True,
     )
+
     kept = []
     for m in results:
         norm = normalize_title(m.get("title", ""))
+        tid = m.get("tmdb_id")
         rdate = m.get("release_date")
+
         matched = None
         for existing in kept:
-            if existing.get("release_date") != rdate:
+            if not dates_close(existing.get("release_date"), rdate, max_days=2):
                 continue
-            ex_norm = normalize_title(existing.get("title", ""))
-            short, long = (norm, ex_norm) if len(norm) <= len(ex_norm) else (ex_norm, norm)
-            if len(short) >= 12 and long.startswith(short + " "):
+
+            # Rule 1: Same TMDB ID within +/- 2 days
+            if tid and existing.get("tmdb_id") == tid:
                 matched = existing
                 break
+
+            ex_norm = normalize_title(existing.get("title", ""))
+            # Rule 2: Exact normalized title within +/- 2 days
+            if norm and norm == ex_norm:
+                matched = existing
+                break
+
+            # Rule 3: Containment match (catches both "AOT – Aakasamlo Oka Tara" & "... AK47")
+            short, long = (norm, ex_norm) if len(norm) <= len(ex_norm) else (ex_norm, norm)
+            if len(short) >= 12 and (long.startswith(short + " ") or long.endswith(" " + short)):
+                matched = existing
+                break
+
         if matched:
-            matched["sources"] = sorted(set(matched.get("sources", []) + m.get("sources", [])))
-            matched["source_count"] = len(matched["sources"])
-            if matched["source_count"] >= 2:
-                matched["confidence"] = "high"
-                matched["status"] = "confirmed"
-            if not matched.get("platform") and m.get("platform"):
-                matched["platform"] = m["platform"]
-            if m.get("language") and m["language"] != matched.get("language"):
-                dubs = set(matched.get("dubbed_languages", []))
-                dubs.add(m["language"])
-                matched["dubbed_languages"] = sorted(dubs)
+            merge_into(matched, m)
         else:
             kept.append(m)
+
     return kept
 
 
 # ---------------------------------------------------------------------------
-# 4. Main Runner (Saves lightweight releases.json + auto data/YYYY.json)
+# 5. Main Runner (Saves lightweight releases.json + auto data/YYYY.json)
 # ---------------------------------------------------------------------------
 def main():
     raw = []
@@ -501,8 +545,7 @@ def main():
         movie["availability"] = "streaming" if movie["release_date"] <= today_ist else "upcoming"
         results.append(enrich_with_tmdb(movie))
 
-    results = deduplicate_by_tmdb(results)
-    results = deduplicate_by_title_prefix(results)
+    results = deduplicate_entries(results)
     results.sort(key=lambda x: x["release_date"], reverse=True)
 
     # 1. Lightweight releases.json (upcoming + last 60 days)
@@ -529,22 +572,19 @@ def main():
 
     for year, year_movies in by_year.items():
         path = os.path.join("data", f"{year}.json")
-        existing = {}
+        combined = []
         if os.path.exists(path):
             with open(path, "r", encoding="utf-8") as f:
                 for old_m in json.load(f).get("movies", []):
-                    # Skip legacy dirty entries with duplicated leading initials so they don't stick around
                     if DUPLICATED_INITIAL_RE.search(old_m.get("title", "")):
                         continue
                     old_m["platform"] = sanitize_platform(old_m.get("platform"))
-                    existing[old_m["id"]] = old_m
+                    combined.append(old_m)
 
-        for m in year_movies:
-            existing[m["id"]] = m
-
-        merged_year = deduplicate_by_tmdb(list(existing.values()))
-        merged_year = deduplicate_by_title_prefix(merged_year)
+        combined.extend(year_movies)
+        merged_year = deduplicate_entries(combined)
         merged_year.sort(key=lambda x: x["release_date"], reverse=True)
+
         with open(path, "w", encoding="utf-8") as f:
             json.dump(
                 {

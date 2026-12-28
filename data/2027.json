@@ -1,39 +1,36 @@
 {
   "year": 2027,
-  "updated_at_ist": "2026-12-28T18:06:27.527702+05:30",
-  "total_movies": 5,
+  "updated_at_ist": "2026-12-28T19:49:23.519011+05:30",
+  "total_movies": 4,
   "movies": [
     {
       "id": "dada",
       "title": "Dada",
+      "media_type": "movie",
       "language": "Tamil",
       "dubbed_languages": [
         "Telugu"
       ],
       "release_date": "2027-01-14",
       "release_time_ist": "00:00",
-      "platform": "Telugu Also in Tamil",
+      "platform": "ZEE5",
       "status": "expected",
       "confidence": "medium",
       "sources": [
         "cinebuds"
       ],
       "source_count": 1,
-      "availability": "upcoming",
-      "tmdb_id": 1494621,
-      "overview": "A stylish and uncompromising underworld don aggressively conquers the lawless Mumbai streets, weaponizing his fierce trademark justice to systematically dismantle a lethal corporate criminal syndicate.",
-      "poster_url": "https://image.tmdb.org/t/p/w500/uE3exzMcZxMW4ExaeQH4sdUCLnO.jpg",
-      "backdrop_url": "https://image.tmdb.org/t/p/w780/exuq2mg08YKcQnYp8dslj6P4VnK.jpg",
-      "rating": 0.0
+      "availability": "upcoming"
     },
     {
       "id": "idupu-kayitham",
       "title": "Idupu Kayitham",
+      "media_type": "movie",
       "language": "Telugu",
       "dubbed_languages": [],
       "release_date": "2027-01-08",
-      "release_time_ist": "00:00",
-      "platform": "Telugu",
+      "release_time_ist": "12:30",
+      "platform": "Netflix",
       "status": "expected",
       "confidence": "medium",
       "sources": [
@@ -51,11 +48,12 @@
     {
       "id": "alias-rukmini",
       "title": "Alias Rukmini",
+      "media_type": "movie",
       "language": "Telugu",
       "dubbed_languages": [],
       "release_date": "2027-01-01",
-      "release_time_ist": "00:00",
-      "platform": "Telugu",
+      "release_time_ist": "12:30",
+      "platform": "Netflix",
       "status": "expected",
       "confidence": "medium",
       "sources": [
@@ -72,38 +70,19 @@
     {
       "id": "mayan-chapter-1",
       "title": "Mayan : Chapter 1",
-      "language": "Malayalam",
-      "dubbed_languages": [],
-      "release_date": "2027-01-01",
-      "release_time_ist": "00:00",
-      "platform": "Malayalam",
-      "status": "expected",
-      "confidence": "medium",
-      "sources": [
-        "cinebuds"
-      ],
-      "source_count": 1,
-      "availability": "upcoming",
-      "tmdb_id": 1654912,
-      "overview": "Jeson, a struggling police officer investigates a mysterious case and must confront reverse worshippers who travel through society's dark paths.",
-      "poster_url": "https://image.tmdb.org/t/p/w500/fuJCtKp5eoNNJR00mzrxKXVAOFZ.jpg",
-      "backdrop_url": "https://image.tmdb.org/t/p/w780/osNn5MDd1UjBuxYuaLNITPiurIK.jpg",
-      "rating": 6.7
-    },
-    {
-      "id": "mayan",
-      "title": "Mayan",
+      "media_type": "movie",
       "language": "Malayalam",
       "dubbed_languages": [],
       "release_date": "2027-01-01",
       "release_time_ist": "00:00",
       "platform": "JioHotstar",
-      "status": "expected",
-      "confidence": "medium",
+      "status": "confirmed",
+      "confidence": "high",
       "sources": [
+        "cinebuds",
         "thirasheela"
       ],
-      "source_count": 1,
+      "source_count": 2,
       "availability": "upcoming",
       "tmdb_id": 1654912,
       "overview": "Jeson, a struggling police officer investigates a mysterious case and must confront reverse worshippers who travel through society's dark paths.",

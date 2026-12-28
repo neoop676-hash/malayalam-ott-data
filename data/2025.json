@@ -1,11 +1,12 @@
 {
   "year": 2025,
-  "updated_at_ist": "2026-12-28T18:06:27.527702+05:30",
+  "updated_at_ist": "2026-12-28T19:49:23.519011+05:30",
   "total_movies": 1,
   "movies": [
     {
       "id": "officer-on-duty",
       "title": "Officer On Duty",
+      "media_type": "movie",
       "language": "Malayalam",
       "dubbed_languages": [],
       "release_date": "2025-03-20",

@@ -1,6 +1,6 @@
 {
   "year": 2027,
-  "updated_at_ist": "2026-12-28T19:55:35.621828+05:30",
+  "updated_at_ist": "2026-12-28T19:58:03.635575+05:30",
   "total_movies": 4,
   "movies": [
     {
@@ -46,28 +46,6 @@
       "trailer_url": "https://www.youtube.com/watch?v=OXzG2r75T7I"
     },
     {
-      "id": "alias-rukmini",
-      "title": "Alias Rukmini",
-      "media_type": "movie",
-      "language": "Telugu",
-      "dubbed_languages": [],
-      "release_date": "2027-01-01",
-      "release_time_ist": "12:30",
-      "platform": "Netflix",
-      "status": "expected",
-      "confidence": "medium",
-      "sources": [
-        "cinebuds"
-      ],
-      "source_count": 1,
-      "availability": "upcoming",
-      "tmdb_id": 1713050,
-      "overview": "Krishna writes edgy and raunchy books under his wife Rukmini's name as a pseudonym, concealing his identity as the true author behind the provocative novels.",
-      "poster_url": "https://image.tmdb.org/t/p/w500/sbm8Rcs9ba0jVO7eAB0efNq6qMi.jpg",
-      "backdrop_url": "https://image.tmdb.org/t/p/w780/zM8b3Zq2dAswk4kpGYvG9Y2A0Bb.jpg",
-      "rating": 6.0
-    },
-    {
       "id": "mayan-chapter-1",
       "title": "Mayan : Chapter 1",
       "media_type": "movie",
@@ -89,6 +67,28 @@
       "poster_url": "https://image.tmdb.org/t/p/w500/fuJCtKp5eoNNJR00mzrxKXVAOFZ.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/osNn5MDd1UjBuxYuaLNITPiurIK.jpg",
       "rating": 6.7
+    },
+    {
+      "id": "alias-rukmini",
+      "title": "Alias Rukmini",
+      "media_type": "movie",
+      "language": "Telugu",
+      "dubbed_languages": [],
+      "release_date": "2027-01-01",
+      "release_time_ist": "12:30",
+      "platform": "Netflix",
+      "status": "expected",
+      "confidence": "medium",
+      "sources": [
+        "cinebuds"
+      ],
+      "source_count": 1,
+      "availability": "upcoming",
+      "tmdb_id": 1713050,
+      "overview": "Krishna writes edgy and raunchy books under his wife Rukmini's name as a pseudonym, concealing his identity as the true author behind the provocative novels.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/sbm8Rcs9ba0jVO7eAB0efNq6qMi.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w780/zM8b3Zq2dAswk4kpGYvG9Y2A0Bb.jpg",
+      "rating": 6.0
     }
   ]
 }

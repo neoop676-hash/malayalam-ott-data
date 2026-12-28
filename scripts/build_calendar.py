@@ -425,6 +425,47 @@ def deduplicate_by_tmdb(results: list[dict]) -> list[dict]:
     return list(deduped.values()) + passthrough
 
 
+def deduplicate_by_title_prefix(results: list[dict]) -> list[dict]:
+    """Merge entries on the same release_date when one normalized title starts with the other."""
+    results.sort(
+        key=lambda m: (
+            bool(m.get("tmdb_id")),
+            bool(m.get("poster_url")),
+            bool(m.get("platform")),
+            len(m.get("title", "")),
+        ),
+        reverse=True,
+    )
+    kept = []
+    for m in results:
+        norm = normalize_title(m.get("title", ""))
+        rdate = m.get("release_date")
+        matched = None
+        for existing in kept:
+            if existing.get("release_date") != rdate:
+                continue
+            ex_norm = normalize_title(existing.get("title", ""))
+            short, long = (norm, ex_norm) if len(norm) <= len(ex_norm) else (ex_norm, norm)
+            if len(short) >= 12 and long.startswith(short + " "):
+                matched = existing
+                break
+        if matched:
+            matched["sources"] = sorted(set(matched.get("sources", []) + m.get("sources", [])))
+            matched["source_count"] = len(matched["sources"])
+            if matched["source_count"] >= 2:
+                matched["confidence"] = "high"
+                matched["status"] = "confirmed"
+            if not matched.get("platform") and m.get("platform"):
+                matched["platform"] = m["platform"]
+            if m.get("language") and m["language"] != matched.get("language"):
+                dubs = set(matched.get("dubbed_languages", []))
+                dubs.add(m["language"])
+                matched["dubbed_languages"] = sorted(dubs)
+        else:
+            kept.append(m)
+    return kept
+
+
 # ---------------------------------------------------------------------------
 # 4. Main Runner (Saves lightweight releases.json + auto data/YYYY.json)
 # ---------------------------------------------------------------------------
@@ -461,6 +502,7 @@ def main():
         results.append(enrich_with_tmdb(movie))
 
     results = deduplicate_by_tmdb(results)
+    results = deduplicate_by_title_prefix(results)
     results.sort(key=lambda x: x["release_date"], reverse=True)
 
     # 1. Lightweight releases.json (upcoming + last 60 days)
@@ -501,6 +543,7 @@ def main():
             existing[m["id"]] = m
 
         merged_year = deduplicate_by_tmdb(list(existing.values()))
+        merged_year = deduplicate_by_title_prefix(merged_year)
         merged_year.sort(key=lambda x: x["release_date"], reverse=True)
         with open(path, "w", encoding="utf-8") as f:
             json.dump(

@@ -47,6 +47,7 @@ KNOWN_LANGUAGES = [
     "Marathi",
     "Punjabi",
 ]
+KNOWN_LANGUAGES_LOWER = {lang.lower() for lang in KNOWN_LANGUAGES}
 
 LANGUAGE_TO_TMDB = {
     "malayalam": "ml",
@@ -60,16 +61,49 @@ LANGUAGE_TO_TMDB = {
     "punjabi": "pa",
 }
 
+TMDB_TO_LANGUAGE = {v: k.title() for k, v in LANGUAGE_TO_TMDB.items()}
+
 DATE_REGEX = re.compile(
     r"(\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*(?:\s+\d{4})?)",
     re.IGNORECASE,
 )
+DUPLICATED_INITIAL_RE = re.compile(r"^([A-Za-z])\s+(?=\1[A-Za-z])")
+SERIES_TAG_RE = re.compile(r"\(\s*series\s*\)", re.IGNORECASE)
 
 
 def normalize_title(title: str) -> str:
     cleaned = re.sub(r"\([^)]*\)", "", title.lower())
     cleaned = re.sub(r"[^a-z0-9\s]", "", cleaned)
     return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def clean_scraped_title(raw_title: str) -> tuple[str, str]:
+    """Strip avatar/initial badges, 'Also in ...', '(Series)', and baked-in language tags."""
+    title = raw_title.strip()
+    media_type = "series" if SERIES_TAG_RE.search(title) else "movie"
+
+    title = SERIES_TAG_RE.sub("", title)
+    title = re.sub(r"\bAlso in .*", "", title, flags=re.IGNORECASE)
+    title = re.sub(
+        r"\b(" + "|".join(KNOWN_LANGUAGES) + r")\b",
+        "",
+        title,
+        flags=re.IGNORECASE,
+    )
+    # Remove duplicated single-letter badge prefix (e.g., "R Raathiri" -> "Raathiri")
+    title = DUPLICATED_INITIAL_RE.sub("", title.strip())
+    title = re.sub(r"\s+", " ", title).strip(" -·,:")
+    return title, media_type
+
+
+def sanitize_platform(platform_raw: str | None) -> str | None:
+    """Return None when the source only provides a language name instead of an OTT service."""
+    if not platform_raw:
+        return None
+    cleaned = platform_raw.strip()
+    if not cleaned or cleaned.lower() in KNOWN_LANGUAGES_LOWER:
+        return None
+    return cleaned
 
 
 def extract_date(raw: str) -> str | None:
@@ -102,7 +136,9 @@ def detect_languages(text: str, default: str = "Unknown") -> tuple[str, list[str
     return found[0], found[1:]
 
 
-def default_time_for_platform(platform: str) -> str:
+def default_time_for_platform(platform: str | None) -> str:
+    if not platform:
+        return "00:00"
     p = platform.lower().strip()
     for key, t in DEFAULT_PLATFORM_TIMES_IST.items():
         if key in p:
@@ -121,23 +157,32 @@ def fetch_cinebuds() -> list[dict]:
         r.raise_for_status()
         soup = BeautifulSoup(r.text, "html.parser")
         for row in soup.select("table tr"):
-            cols = [c.get_text(" ", strip=True) for c in row.find_all("td")]
-            if len(cols) >= 3:
-                date_raw, title_raw, platform_raw = cols[0], cols[1], cols[2]
-                parsed = extract_date(date_raw)
-                if parsed and title_raw and platform_raw:
-                    primary_lang, dubs = detect_languages(f"{title_raw} {platform_raw}", default="Unknown")
-                    title = re.sub(r"Also in .*", "", title_raw, flags=re.I).strip()
-                    title = re.sub(r"\b(Malayalam|Tamil|Telugu|Hindi|Kannada|English)\b", "", title, flags=re.I).strip(" -·,")
-                    if title:
-                        items.append({
-                            "title": title,
-                            "release_date": parsed,
-                            "platform": platform_raw.strip(),
-                            "language": primary_lang,
-                            "dubbed_languages": dubs,
-                            "source": "cinebuds",
-                        })
+            tds = row.find_all("td")
+            if len(tds) < 3:
+                continue
+
+            cols = [c.get_text(" ", strip=True) for c in tds]
+            date_raw, title_raw = cols[0], cols[1]
+            parsed = extract_date(date_raw)
+            if not parsed or not title_raw:
+                continue
+
+            # If there is a 4th column, Cinebuds often puts Language in cols[2] and Platform in cols[3]
+            platform_raw = cols[3] if len(cols) >= 4 else cols[2]
+            platform = sanitize_platform(platform_raw)
+
+            primary_lang, dubs = detect_languages(" ".join(cols[1:]), default="Unknown")
+            title, media_type = clean_scraped_title(title_raw)
+            if title:
+                items.append({
+                    "title": title,
+                    "media_type": media_type,
+                    "release_date": parsed,
+                    "platform": platform,
+                    "language": primary_lang,
+                    "dubbed_languages": dubs,
+                    "source": "cinebuds",
+                })
     except Exception as e:
         print(f"[warn] cinebuds fetch failed: {e}")
     print(f"[info] cinebuds found {len(items)} items")
@@ -165,11 +210,13 @@ def fetch_thirasheela() -> list[dict]:
                 if parsed and date_idx >= 2:
                     row_text = " ".join(cols)
                     primary_lang, dubs = detect_languages(row_text, default="Malayalam")
-                    title = re.sub(r"\b(Coming|Released|Confirmed|Expected)\b", "", cols[0], flags=re.I).strip()
-                    platform = cols[1].strip()
-                    if title and platform:
+                    raw_title = re.sub(r"\b(Coming|Released|Confirmed|Expected)\b", "", cols[0], flags=re.I).strip()
+                    title, media_type = clean_scraped_title(raw_title)
+                    platform = sanitize_platform(cols[1])
+                    if title:
                         items.append({
                             "title": title,
+                            "media_type": media_type,
                             "release_date": parsed,
                             "platform": platform,
                             "language": primary_lang,
@@ -199,11 +246,12 @@ def fetch_malayalammoviehub() -> list[dict]:
                         parsed = d
                         break
                 if parsed:
-                    title = cols[0].strip()
-                    platform = cols[1].strip()
-                    if title and platform:
+                    title, media_type = clean_scraped_title(cols[0])
+                    platform = sanitize_platform(cols[1])
+                    if title:
                         items.append({
                             "title": title,
+                            "media_type": media_type,
                             "release_date": parsed,
                             "platform": platform,
                             "language": "Malayalam",
@@ -219,14 +267,17 @@ def fetch_malayalammoviehub() -> list[dict]:
 # ---------------------------------------------------------------------------
 # 2. Consensus Engine (Majority Vote + Priority Tie-Breaker)
 # ---------------------------------------------------------------------------
-def pick_best(values_with_source: list[tuple[str, str]]) -> str:
-    counts = Counter(val for val, _ in values_with_source)
+def pick_best(values_with_source: list[tuple[str, str]]) -> str | None:
+    filtered = [(val, src) for val, src in values_with_source if val]
+    if not filtered:
+        return None
+    counts = Counter(val for val, _ in filtered)
     max_votes = max(counts.values())
     tied = [val for val, c in counts.items() if c == max_votes]
     if len(tied) == 1:
         return tied[0]
     best_val, best_score = tied[0], -1
-    for val, src in values_with_source:
+    for val, src in filtered:
         if val in tied:
             score = SOURCE_PRIORITY.get(src, 0)
             if score > best_score:
@@ -244,9 +295,10 @@ def merge_consensus(raw_items: list[dict]) -> dict[str, dict]:
     merged = {}
     for key, entries in grouped.items():
         sources = sorted({e["source"] for e in entries})
-        best_title = pick_best([(e["title"], e["source"]) for e in entries])
+        best_title = pick_best([(e["title"], e["source"]) for e in entries]) or key.title()
         best_date = pick_best([(e["release_date"], e["source"]) for e in entries])
         best_platform = pick_best([(e["platform"], e["source"]) for e in entries])
+        best_type = pick_best([(e.get("media_type", "movie"), e["source"]) for e in entries]) or "movie"
         known_langs = [(e["language"], e["source"]) for e in entries if e["language"] != "Unknown"]
         best_language = pick_best(known_langs) if known_langs else "Unknown"
         dubs = sorted({d for e in entries for d in e.get("dubbed_languages", []) if d != best_language})
@@ -255,6 +307,7 @@ def merge_consensus(raw_items: list[dict]) -> dict[str, dict]:
         merged[key] = {
             "id": key.replace(" ", "-"),
             "title": best_title,
+            "media_type": best_type,
             "language": best_language,
             "dubbed_languages": dubs,
             "release_date": best_date,
@@ -269,32 +322,47 @@ def merge_consensus(raw_items: list[dict]) -> dict[str, dict]:
 
 
 # ---------------------------------------------------------------------------
-# 3. TMDB Enrichment (Language-Aware)
+# 3. TMDB Enrichment (Validated by Language + Release Year)
 # ---------------------------------------------------------------------------
 def enrich_with_tmdb(movie: dict) -> dict:
     if not TMDB_API_KEY:
         return movie
     try:
-        params = {
-            "api_key": TMDB_API_KEY,
-            "query": movie["title"],
-            "region": "IN",
-        }
-        lang_code = LANGUAGE_TO_TMDB.get(movie.get("language", "").lower())
-        if lang_code:
-            params["with_original_language"] = lang_code
+        endpoint = "tv" if movie.get("media_type") == "series" else "movie"
+        expected_lang = LANGUAGE_TO_TMDB.get(movie.get("language", "").lower())
+        expected_year = int(movie["release_date"][:4]) if movie.get("release_date") else None
 
         search = requests.get(
-            "https://api.themoviedb.org/3/search/movie",
-            params=params,
+            f"https://api.themoviedb.org/3/search/{endpoint}",
+            params={
+                "api_key": TMDB_API_KEY,
+                "query": movie["title"],
+                "region": "IN",
+            },
             timeout=15,
         )
         search.raise_for_status()
         results = search.json().get("results", [])
-        if not results:
+
+        top = None
+        for cand in results:
+            cand_lang = cand.get("original_language")
+            cand_date = cand.get("release_date") or cand.get("first_air_date") or ""
+            cand_year = int(cand_date[:4]) if len(cand_date) >= 4 else None
+
+            lang_ok = (expected_lang is None) or (cand_lang == expected_lang)
+            year_ok = (
+                expected_year is None
+                or cand_year is None
+                or abs(cand_year - expected_year) <= 1
+            )
+            if lang_ok and year_ok:
+                top = cand
+                break
+
+        if not top:
             return movie
 
-        top = results[0]
         tmdb_id = top["id"]
         movie["tmdb_id"] = tmdb_id
         movie["overview"] = top.get("overview", "")
@@ -311,11 +379,10 @@ def enrich_with_tmdb(movie: dict) -> dict:
         movie["rating"] = top.get("vote_average")
 
         if movie.get("language") == "Unknown" and top.get("original_language"):
-            reverse_map = {v: k.title() for k, v in LANGUAGE_TO_TMDB.items()}
-            movie["language"] = reverse_map.get(top["original_language"], "Unknown")
+            movie["language"] = TMDB_TO_LANGUAGE.get(top["original_language"], "Unknown")
 
         videos = requests.get(
-            f"https://api.themoviedb.org/3/movie/{tmdb_id}/videos",
+            f"https://api.themoviedb.org/3/{endpoint}/{tmdb_id}/videos",
             params={"api_key": TMDB_API_KEY},
             timeout=15,
         ).json().get("results", [])
@@ -326,6 +393,36 @@ def enrich_with_tmdb(movie: dict) -> dict:
     except Exception as e:
         print(f"[warn] TMDB lookup failed for {movie['title']}: {e}")
     return movie
+
+
+def deduplicate_by_tmdb(results: list[dict]) -> list[dict]:
+    """Merge duplicate entries that resolved to the same (tmdb_id, release_date)."""
+    deduped = {}
+    passthrough = []
+    for m in results:
+        tid = m.get("tmdb_id")
+        if not tid:
+            passthrough.append(m)
+            continue
+        key = (tid, m.get("release_date"))
+        if key not in deduped:
+            deduped[key] = m
+        else:
+            existing = deduped[key]
+            existing["sources"] = sorted(set(existing.get("sources", []) + m.get("sources", [])))
+            existing["source_count"] = len(existing["sources"])
+            if existing["source_count"] >= 2:
+                existing["confidence"] = "high"
+                existing["status"] = "confirmed"
+            if not existing.get("platform") and m.get("platform"):
+                existing["platform"] = m["platform"]
+            if not existing.get("poster_url") and m.get("poster_url"):
+                existing["poster_url"] = m["poster_url"]
+            if not existing.get("backdrop_url") and m.get("backdrop_url"):
+                existing["backdrop_url"] = m["backdrop_url"]
+            if not existing.get("trailer_url") and m.get("trailer_url"):
+                existing["trailer_url"] = m["trailer_url"]
+    return list(deduped.values()) + passthrough
 
 
 # ---------------------------------------------------------------------------
@@ -363,6 +460,7 @@ def main():
         movie["availability"] = "streaming" if movie["release_date"] <= today_ist else "upcoming"
         results.append(enrich_with_tmdb(movie))
 
+    results = deduplicate_by_tmdb(results)
     results.sort(key=lambda x: x["release_date"], reverse=True)
 
     # 1. Lightweight releases.json (upcoming + last 60 days)
@@ -393,13 +491,17 @@ def main():
         if os.path.exists(path):
             with open(path, "r", encoding="utf-8") as f:
                 for old_m in json.load(f).get("movies", []):
+                    # Skip legacy dirty entries with duplicated leading initials so they don't stick around
+                    if DUPLICATED_INITIAL_RE.search(old_m.get("title", "")):
+                        continue
+                    old_m["platform"] = sanitize_platform(old_m.get("platform"))
                     existing[old_m["id"]] = old_m
 
-        # Merge new movies into existing archive (never wipes old titles)
         for m in year_movies:
             existing[m["id"]] = m
 
-        merged_year = sorted(existing.values(), key=lambda x: x["release_date"], reverse=True)
+        merged_year = deduplicate_by_tmdb(list(existing.values()))
+        merged_year.sort(key=lambda x: x["release_date"], reverse=True)
         with open(path, "w", encoding="utf-8") as f:
             json.dump(
                 {

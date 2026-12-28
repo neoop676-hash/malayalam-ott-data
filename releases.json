@@ -1,5 +1,5 @@
 {
-  "updated_at_ist": "2026-12-28T05:55:26.606687+05:30",
+  "updated_at_ist": "2026-12-28T07:49:39.385603+05:30",
   "total_movies": 61,
   "movies": [
     {
@@ -134,7 +134,7 @@
       "overview": "A girl from a remote village dreams of becoming an astronaut and wishes to defy the odds and doubts from those around her.",
       "poster_url": "https://image.tmdb.org/t/p/w500/tN7NLrqxwhDsAgXuJSMg3CPmtTj.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/7lprnGJoCmYKaD0Bk5ujodb6YDB.jpg",
-      "rating": 8.111,
+      "rating": 8.1,
       "trailer_url": "https://www.youtube.com/watch?v=qeKB7vEpcM8"
     },
     {
@@ -680,7 +680,7 @@
       "overview": "A police officer investigates a young boy's disappearance and uncovers a serial murder case involving 17 other missing children in a Tamil Nadu town.",
       "poster_url": "https://image.tmdb.org/t/p/w500/hitsDI6jkuuJRdbC8KZPHeGaqb9.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/nd9flg6MHtBYxzJ1hkuuJsdZVr0.jpg",
-      "rating": 7.4
+      "rating": 7.188
     },
     {
       "id": "law-and-order",
@@ -833,7 +833,7 @@
       "overview": "Matt Hagen's meteoric rise from Gotham street kid to Hollywood leading man is tragically cut short when a local crime boss's actions leave him horribly disfigured. Abandoned by his team and with nothing left, Matt seeks out a cutting edge treatment that miraculously returns him to his former self… but also unexpectedly affects his grip on reality, spiraling him down a destructive path of all-consuming revenge.",
       "poster_url": "https://image.tmdb.org/t/p/w500/9l1NuFjel2j89hiuiJbsxfblqjy.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/egKlexikp6Gty2xgd7TacPnS3oF.jpg",
-      "rating": 7.728,
+      "rating": 7.729,
       "trailer_url": "https://www.youtube.com/watch?v=f7jlCqdtwdM"
     },
     {
@@ -945,7 +945,7 @@
       "availability": "streaming",
       "tmdb_id": 1544847,
       "overview": "After her husband's tragic death, Aleena joins the police force through a compassionate appointment. What begins as a quiet new chapter soon turns into a high-stakes battle of wits and courage, testing everything she believes about justice, loyalty, and herself.",
-      "poster_url": "https://image.tmdb.org/t/p/w500/zrvnu0M5NkO7aniAhfLYi3xGK7E.jpg",
+      "poster_url": "https://image.tmdb.org/t/p/w500/yJ78kbekUBZMcxla1lXABI9o2wL.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/zmfUqsFcQs6BjLJStofM5MD2l7L.jpg",
       "rating": 6.2,
       "trailer_url": "https://www.youtube.com/watch?v=hf96obsJIGU"

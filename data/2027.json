@@ -1,6 +1,6 @@
 {
   "year": 2027,
-  "updated_at_ist": "2026-12-28T19:58:03.635575+05:30",
+  "updated_at_ist": "2026-12-28T20:14:34.112769+05:30",
   "total_movies": 4,
   "movies": [
     {
@@ -20,7 +20,12 @@
         "cinebuds"
       ],
       "source_count": 1,
-      "availability": "upcoming"
+      "availability": "upcoming",
+      "tmdb_id": 1494621,
+      "overview": "A stylish and uncompromising underworld don aggressively conquers the lawless Mumbai streets, weaponizing his fierce trademark justice to systematically dismantle a lethal corporate criminal syndicate.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/uE3exzMcZxMW4ExaeQH4sdUCLnO.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w780/exuq2mg08YKcQnYp8dslj6P4VnK.jpg",
+      "rating": 0.0
     },
     {
       "id": "idupu-kayitham",

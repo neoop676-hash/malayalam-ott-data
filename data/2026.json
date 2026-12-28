@@ -1,8 +1,37 @@
 {
   "year": 2026,
-  "updated_at_ist": "2026-12-28T19:58:03.635575+05:30",
-  "total_movies": 54,
+  "updated_at_ist": "2026-12-28T20:14:34.112769+05:30",
+  "total_movies": 53,
   "movies": [
+    {
+      "id": "aot-aakasamlo-oka-tara",
+      "title": "AOT – Aakasamlo Oka Tara",
+      "media_type": "movie",
+      "language": "Malayalam",
+      "dubbed_languages": [
+        "Hindi",
+        "Kannada",
+        "Tamil",
+        "Telugu"
+      ],
+      "release_date": "2026-12-25",
+      "release_time_ist": "12:30",
+      "platform": "Netflix",
+      "status": "confirmed",
+      "confidence": "high",
+      "sources": [
+        "cinebuds",
+        "thirasheela"
+      ],
+      "source_count": 2,
+      "availability": "streaming",
+      "tmdb_id": 1322273,
+      "overview": "A girl from a remote village dreams of becoming an astronaut and wishes to defy the odds and doubts from those around her.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/tN7NLrqxwhDsAgXuJSMg3CPmtTj.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w780/7lprnGJoCmYKaD0Bk5ujodb6YDB.jpg",
+      "rating": 8.0,
+      "trailer_url": "https://www.youtube.com/watch?v=qeKB7vEpcM8"
+    },
     {
       "id": "bachelor-party-deux",
       "title": "Bachelor Party D'eux",
@@ -97,43 +126,27 @@
       "trailer_url": "https://www.youtube.com/watch?v=Bm5S7ZKk6K8"
     },
     {
-      "id": "aot-aakasamlo-oka-tara",
-      "title": "AOT – Aakasamlo Oka Tara",
-      "media_type": "movie",
-      "language": "Malayalam",
-      "dubbed_languages": [
-        "Hindi",
-        "Kannada",
-        "Tamil",
-        "Telugu"
-      ],
-      "release_date": "2026-12-25",
-      "release_time_ist": "12:30",
-      "platform": "Netflix",
-      "status": "expected",
-      "confidence": "medium",
-      "sources": [
-        "cinebuds"
-      ],
-      "source_count": 1,
-      "availability": "streaming"
-    },
-    {
-      "id": "aakasamlo-oka-tara",
-      "title": "Aakasamlo Oka Tara",
+      "id": "hail-mary",
+      "title": "Hail Mary",
       "media_type": "movie",
       "language": "Malayalam",
       "dubbed_languages": [],
-      "release_date": "2026-12-25",
+      "release_date": "2026-12-24",
       "release_time_ist": "12:30",
       "platform": "Netflix",
-      "status": "expected",
-      "confidence": "medium",
+      "status": "confirmed",
+      "confidence": "high",
       "sources": [
+        "cinebuds",
         "thirasheela"
       ],
-      "source_count": 1,
-      "availability": "streaming"
+      "source_count": 2,
+      "availability": "streaming",
+      "tmdb_id": 1704200,
+      "overview": "Madhu, a school bus driver in Kochi, whose peaceful life takes an unexpected turn when the Kerala Police reopen a 23-year-old cold case involving a missing girl.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/3AwDx1ltLo7ueIe625XyfBeVuu1.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w780/79U66ITUw5N0mbJ6v7s1BntJsv5.jpg",
+      "rating": 7.5
     },
     {
       "id": "pehla-pyaar-doosri-baar",
@@ -179,29 +192,6 @@
       "poster_url": "https://image.tmdb.org/t/p/w500/il0Dcehjz3cjBRwqlGW34RcgFto.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/5gWIT2xAtosvaHgfskoIUNfKNiq.jpg",
       "rating": 0.0
-    },
-    {
-      "id": "hail-mary",
-      "title": "Hail Mary",
-      "media_type": "movie",
-      "language": "Malayalam",
-      "dubbed_languages": [],
-      "release_date": "2026-12-24",
-      "release_time_ist": "12:30",
-      "platform": "Netflix",
-      "status": "confirmed",
-      "confidence": "high",
-      "sources": [
-        "cinebuds",
-        "thirasheela"
-      ],
-      "source_count": 2,
-      "availability": "streaming",
-      "tmdb_id": 1704200,
-      "overview": "Madhu, a school bus driver in Kochi, whose peaceful life takes an unexpected turn when the Kerala Police reopen a 23-year-old cold case involving a missing girl.",
-      "poster_url": "https://image.tmdb.org/t/p/w500/3AwDx1ltLo7ueIe625XyfBeVuu1.jpg",
-      "backdrop_url": "https://image.tmdb.org/t/p/w780/79U66ITUw5N0mbJ6v7s1BntJsv5.jpg",
-      "rating": 7.5
     },
     {
       "id": "once-more",
@@ -281,6 +271,32 @@
       "trailer_url": "https://www.youtube.com/watch?v=0BQ_SspaMYc"
     },
     {
+      "id": "appa-kutty",
+      "title": "Appa Kutty",
+      "media_type": "movie",
+      "language": "Malayalam",
+      "dubbed_languages": [
+        "Kannada",
+        "Tamil",
+        "Telugu"
+      ],
+      "release_date": "2026-12-18",
+      "release_time_ist": "00:00",
+      "platform": "Prime Video",
+      "status": "expected",
+      "confidence": "medium",
+      "sources": [
+        "cinebuds"
+      ],
+      "source_count": 1,
+      "availability": "streaming",
+      "tmdb_id": 1680033,
+      "overview": "A father battles through perilous circumstances to protect his daughter, with their deep emotional connection driving the action.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/r7cLAWG82my54sXZI2xJRMLCmng.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w780/aWARwH4nXTJ4ScaTitGjezD01nM.jpg",
+      "rating": 10.0
+    },
+    {
       "id": "crime-302",
       "title": "Crime 302",
       "media_type": "movie",
@@ -348,25 +364,34 @@
       "rating": 0.0
     },
     {
-      "id": "appa-kutty",
-      "title": "Appa Kutty",
+      "id": "ramayana",
+      "title": "Ramayana",
       "media_type": "movie",
       "language": "Malayalam",
       "dubbed_languages": [
+        "English",
+        "Hindi",
         "Kannada",
         "Tamil",
         "Telugu"
       ],
-      "release_date": "2026-12-18",
+      "release_date": "2026-12-17",
       "release_time_ist": "00:00",
-      "platform": "Prime Video",
-      "status": "expected",
-      "confidence": "medium",
+      "platform": "JioHotstar",
+      "status": "confirmed",
+      "confidence": "high",
       "sources": [
-        "cinebuds"
+        "cinebuds",
+        "thirasheela"
       ],
-      "source_count": 1,
-      "availability": "streaming"
+      "source_count": 2,
+      "availability": "streaming",
+      "tmdb_id": 656908,
+      "overview": "An ancient epic follows a young prince and princess whose marriage and subsequent exile mark the beginning of a legendary journey. Their story of love, duty and destiny sets the stage for greater challenges ahead.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/vBQ7wks68OhJKlb3RnXSl2yXBXK.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w780/ks72NqTPhpupk207NXiqmZIQQVI.jpg",
+      "rating": 7.454,
+      "trailer_url": "https://www.youtube.com/watch?v=AYkPRN874m8"
     },
     {
       "id": "chor-nikal-ke-bhaga-2",
@@ -414,30 +439,6 @@
       "rating": 7.2
     },
     {
-      "id": "ramayana",
-      "title": "Ramayana",
-      "media_type": "movie",
-      "language": "Malayalam",
-      "dubbed_languages": [
-        "English",
-        "Hindi",
-        "Kannada",
-        "Tamil",
-        "Telugu"
-      ],
-      "release_date": "2026-12-17",
-      "release_time_ist": "00:00",
-      "platform": "JioHotstar",
-      "status": "confirmed",
-      "confidence": "high",
-      "sources": [
-        "cinebuds",
-        "thirasheela"
-      ],
-      "source_count": 2,
-      "availability": "streaming"
-    },
-    {
       "id": "prahaar-the-nikam-story",
       "title": "Prahaar: The Nikam Story",
       "media_type": "movie",
@@ -458,6 +459,33 @@
       "poster_url": "https://image.tmdb.org/t/p/w500/xDmIlymL7XAmWQGlhppFlYhYGD8.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/tLhBTwfpQyQTGjR0UqWK6nLsp3k.jpg",
       "rating": 8.857
+    },
+    {
+      "id": "fall-2-deadpoint",
+      "title": "Fall 2: Deadpoint",
+      "media_type": "movie",
+      "language": "Tamil",
+      "dubbed_languages": [
+        "English",
+        "Hindi",
+        "Telugu"
+      ],
+      "release_date": "2026-12-11",
+      "release_time_ist": "00:00",
+      "platform": "Lionsgate Play",
+      "status": "expected",
+      "confidence": "medium",
+      "sources": [
+        "cinebuds"
+      ],
+      "source_count": 1,
+      "availability": "streaming",
+      "tmdb_id": 1101412,
+      "overview": "On a perilous climb across Thailand's Mount Kwan, two climbers become trapped thousands of feet above the ground, where vertigo-inducing heights, sheer exposure, and impossible odds turn every moment into a fight for survival.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/fgSm5ylwiXbIHn8UbUXDjk9RRu4.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w780/nGau0KBOaRILSK5MqFcuTfv7GMl.jpg",
+      "rating": 7.135,
+      "trailer_url": "https://www.youtube.com/watch?v=Krs0VDIjhmE"
     },
     {
       "id": "donga-naa-koduku",
@@ -524,6 +552,34 @@
       "poster_url": "https://image.tmdb.org/t/p/w500/aZEKuzGt7ObqoKjTM4kcMd0klYy.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/vodgHodsVp7tUeoyZMhanADnXUy.jpg",
       "rating": 4.5
+    },
+    {
+      "id": "itllu-arjuna",
+      "title": "Itllu Arjuna",
+      "media_type": "movie",
+      "language": "Malayalam",
+      "dubbed_languages": [
+        "Hindi",
+        "Kannada",
+        "Tamil",
+        "Telugu"
+      ],
+      "release_date": "2026-12-11",
+      "release_time_ist": "00:00",
+      "platform": "JioHotstar",
+      "status": "expected",
+      "confidence": "medium",
+      "sources": [
+        "cinebuds"
+      ],
+      "source_count": 1,
+      "availability": "streaming",
+      "tmdb_id": 1440539,
+      "overview": "A speech-impaired Arjun finds love in Keerthi, while trying to escape his past — until an unexpected encounter draws him into a massive criminal plot.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/305TOBJYCjuZriRu9FrbRHOprPX.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w780/w2wlWZwPeQFGpSlkOv7RPFjNFPg.jpg",
+      "rating": 6.2,
+      "trailer_url": "https://www.youtube.com/watch?v=ODlW6PdzAYE"
     },
     {
       "id": "john-doe",
@@ -637,49 +693,6 @@
       "rating": 0.0
     },
     {
-      "id": "fall-2-deadpoint",
-      "title": "Fall 2: Deadpoint",
-      "media_type": "movie",
-      "language": "Tamil",
-      "dubbed_languages": [
-        "English",
-        "Hindi",
-        "Telugu"
-      ],
-      "release_date": "2026-12-11",
-      "release_time_ist": "00:00",
-      "platform": "Lionsgate Play",
-      "status": "expected",
-      "confidence": "medium",
-      "sources": [
-        "cinebuds"
-      ],
-      "source_count": 1,
-      "availability": "streaming"
-    },
-    {
-      "id": "itllu-arjuna",
-      "title": "Itllu Arjuna",
-      "media_type": "movie",
-      "language": "Malayalam",
-      "dubbed_languages": [
-        "Hindi",
-        "Kannada",
-        "Tamil",
-        "Telugu"
-      ],
-      "release_date": "2026-12-11",
-      "release_time_ist": "00:00",
-      "platform": "JioHotstar",
-      "status": "expected",
-      "confidence": "medium",
-      "sources": [
-        "cinebuds"
-      ],
-      "source_count": 1,
-      "availability": "streaming"
-    },
-    {
       "id": "bouma",
       "title": "Bouma",
       "media_type": "movie",
@@ -729,6 +742,85 @@
       "backdrop_url": "https://image.tmdb.org/t/p/w780/egKlexikp6Gty2xgd7TacPnS3oF.jpg",
       "rating": 7.73,
       "trailer_url": "https://www.youtube.com/watch?v=f7jlCqdtwdM"
+    },
+    {
+      "id": "scene",
+      "title": "Scene",
+      "media_type": "movie",
+      "language": "Malayalam",
+      "dubbed_languages": [
+        "Hindi",
+        "Kannada",
+        "Tamil",
+        "Telugu"
+      ],
+      "release_date": "2026-12-04",
+      "release_time_ist": "12:30",
+      "platform": "Netflix",
+      "status": "confirmed",
+      "confidence": "high",
+      "sources": [
+        "cinebuds",
+        "thirasheela"
+      ],
+      "source_count": 2,
+      "availability": "streaming",
+      "tmdb_id": 1402181,
+      "overview": "Inbaraj, a police officer, is forced to come back from retirement when a new case resembles one he closed years ago. This time, he must solve it with a chaotic and troublesome team. As they struggle to work together and deal with the twists and turns of the case, the investigation takes them on a chaotic and unpredictable ride.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/kfc4w3OX8QsFm8f9MPUdmGheNl3.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w780/uCWVDfnITA1vemQ3WlPAafg4F5n.jpg",
+      "rating": 7.818,
+      "trailer_url": "https://www.youtube.com/watch?v=1Zydh3CSMYA"
+    },
+    {
+      "id": "pradhama-drishtiya-kuttakkar",
+      "title": "Pradhama Drishtiya Kuttakkar",
+      "media_type": "movie",
+      "language": "Hindi",
+      "dubbed_languages": [],
+      "release_date": "2026-12-04",
+      "release_time_ist": "00:00",
+      "platform": "JioHotstar",
+      "status": "expected",
+      "confidence": "medium",
+      "sources": [
+        "cinebuds"
+      ],
+      "source_count": 1,
+      "availability": "streaming",
+      "tmdb_id": 1544847,
+      "overview": "After her husband's tragic death, Aleena joins the police force through a compassionate appointment. What begins as a quiet new chapter soon turns into a high-stakes battle of wits and courage, testing everything she believes about justice, loyalty, and herself.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/yJ78kbekUBZMcxla1lXABI9o2wL.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w780/zmfUqsFcQs6BjLJStofM5MD2l7L.jpg",
+      "rating": 6.2,
+      "trailer_url": "https://www.youtube.com/watch?v=hf96obsJIGU"
+    },
+    {
+      "id": "mookuthi-amman-2",
+      "title": "Mookuthi Amman 2",
+      "media_type": "movie",
+      "language": "Malayalam",
+      "dubbed_languages": [
+        "Hindi",
+        "Kannada",
+        "Tamil",
+        "Telugu"
+      ],
+      "release_date": "2026-12-04",
+      "release_time_ist": "00:00",
+      "platform": "JioHotstar",
+      "status": "expected",
+      "confidence": "medium",
+      "sources": [
+        "cinebuds"
+      ],
+      "source_count": 1,
+      "availability": "streaming",
+      "tmdb_id": 1327835,
+      "overview": "A queen sacrifices herself to protect her son, the prince, from invading enemies.Mookuthi Amman returns to protect the child and confronts a mysterious woman who embodies a new and dangerous evil.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/48gNsyQg8CCTdcGEcqIdXiZWqIu.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w780/mxrT9YpOPuLq2PpSehAuCGCqu8r.jpg",
+      "rating": 4.0
     },
     {
       "id": "black-gold",
@@ -798,68 +890,6 @@
       "backdrop_url": "https://image.tmdb.org/t/p/w780/uINjsuZxDidtzUUYEyNyPLuBckP.jpg",
       "rating": 6.5,
       "trailer_url": "https://www.youtube.com/watch?v=hrJ6pXLE4Ro"
-    },
-    {
-      "id": "pradhama-drishtiya-kuttakkar",
-      "title": "Pradhama Drishtiya Kuttakkar",
-      "media_type": "movie",
-      "language": "Hindi",
-      "dubbed_languages": [],
-      "release_date": "2026-12-04",
-      "release_time_ist": "00:00",
-      "platform": "JioHotstar",
-      "status": "expected",
-      "confidence": "medium",
-      "sources": [
-        "cinebuds"
-      ],
-      "source_count": 1,
-      "availability": "streaming"
-    },
-    {
-      "id": "mookuthi-amman-2",
-      "title": "Mookuthi Amman 2",
-      "media_type": "movie",
-      "language": "Malayalam",
-      "dubbed_languages": [
-        "Hindi",
-        "Kannada",
-        "Tamil",
-        "Telugu"
-      ],
-      "release_date": "2026-12-04",
-      "release_time_ist": "00:00",
-      "platform": "JioHotstar",
-      "status": "expected",
-      "confidence": "medium",
-      "sources": [
-        "cinebuds"
-      ],
-      "source_count": 1,
-      "availability": "streaming"
-    },
-    {
-      "id": "scene",
-      "title": "Scene",
-      "media_type": "movie",
-      "language": "Malayalam",
-      "dubbed_languages": [
-        "Hindi",
-        "Kannada",
-        "Tamil",
-        "Telugu"
-      ],
-      "release_date": "2026-12-04",
-      "release_time_ist": "12:30",
-      "platform": "Netflix",
-      "status": "confirmed",
-      "confidence": "high",
-      "sources": [
-        "cinebuds",
-        "thirasheela"
-      ],
-      "source_count": 2,
-      "availability": "streaming"
     },
     {
       "id": "cult",
@@ -959,6 +989,53 @@
       "trailer_url": "https://www.youtube.com/watch?v=kZagJSkk4zo"
     },
     {
+      "id": "hanuman-ansh",
+      "title": "Hanuman Ansh",
+      "media_type": "movie",
+      "language": "Hindi",
+      "dubbed_languages": [],
+      "release_date": "2026-11-27",
+      "release_time_ist": "00:00",
+      "platform": "SonyLIV",
+      "status": "confirmed",
+      "confidence": "high",
+      "sources": [
+        "cinebuds",
+        "thirasheela"
+      ],
+      "source_count": 2,
+      "availability": "streaming",
+      "tmdb_id": 1709391,
+      "overview": "A grieving boy seeks God to meet his departed mother, and in finding the divine, learns to serve humanity with miracles of love, food and silent blessings, becoming Hanuman Ansh, Neem Karoli Baba.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/as2Y3zGUa2IUS3uAx2sh6Ano3es.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w780/tKYOK8iMxkhJhug3LJ2yvC5QY8M.jpg",
+      "rating": 7.696,
+      "trailer_url": "https://www.youtube.com/watch?v=YpGhCA2X3gU"
+    },
+    {
+      "id": "sathyameva",
+      "title": "Sathyameva",
+      "media_type": "series",
+      "language": "Malayalam",
+      "dubbed_languages": [],
+      "release_date": "2026-11-27",
+      "release_time_ist": "00:00",
+      "platform": "ZEE5",
+      "status": "confirmed",
+      "confidence": "high",
+      "sources": [
+        "cinebuds",
+        "thirasheela"
+      ],
+      "source_count": 2,
+      "availability": "streaming",
+      "tmdb_id": 342403,
+      "overview": "Sathyameva follows Advocate Rajaram, a washed-up defense lawyer haunted by his past failure to save an innocent client. When a dying man dismissed by everyone as mad begs him to find a daughter who vanished 20 years ago, Rajaram takes on the case. Filing a habeas corpus petition, his investigation leads him through an orphanage and an old, buried police file, uncovering dark secrets that powerful figures want to keep hidden. Through intense courtroom battles, the search for the missing woman becomes Rajaram's ultimate shot at justice and personal redemption.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/bRjvdI2sJvZe7skeWdgj0VmL9v9.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w780/r3FO3HeiFL3Tx8GSYt4LJVXhb5x.jpg",
+      "rating": 3.0
+    },
+    {
       "id": "corporate-love-story",
       "title": "Corporate Love Story",
       "media_type": "series",
@@ -1005,30 +1082,6 @@
       "trailer_url": "https://www.youtube.com/watch?v=vWa2Z-wlSfs"
     },
     {
-      "id": "hanuman-ansh",
-      "title": "Hanuman Ansh",
-      "media_type": "movie",
-      "language": "Hindi",
-      "dubbed_languages": [],
-      "release_date": "2026-11-27",
-      "release_time_ist": "00:00",
-      "platform": "SonyLIV",
-      "status": "confirmed",
-      "confidence": "high",
-      "sources": [
-        "cinebuds",
-        "thirasheela"
-      ],
-      "source_count": 2,
-      "availability": "streaming",
-      "tmdb_id": 1709391,
-      "overview": "A grieving boy seeks God to meet his departed mother, and in finding the divine, learns to serve humanity with miracles of love, food and silent blessings, becoming Hanuman Ansh, Neem Karoli Baba.",
-      "poster_url": "https://image.tmdb.org/t/p/w500/as2Y3zGUa2IUS3uAx2sh6Ano3es.jpg",
-      "backdrop_url": "https://image.tmdb.org/t/p/w780/tKYOK8iMxkhJhug3LJ2yvC5QY8M.jpg",
-      "rating": 7.696,
-      "trailer_url": "https://www.youtube.com/watch?v=YpGhCA2X3gU"
-    },
-    {
       "id": "prem-keetanu",
       "title": "Prem Keetanu",
       "media_type": "movie",
@@ -1050,29 +1103,6 @@
       "backdrop_url": "https://image.tmdb.org/t/p/w780/kFLbvQ7ZmBo4eZHk4FmA9PEWuk8.jpg",
       "rating": 0.0,
       "trailer_url": "https://www.youtube.com/watch?v=dIvl0OgFRRo"
-    },
-    {
-      "id": "sathyameva",
-      "title": "Sathyameva",
-      "media_type": "series",
-      "language": "Malayalam",
-      "dubbed_languages": [],
-      "release_date": "2026-11-27",
-      "release_time_ist": "00:00",
-      "platform": "ZEE5",
-      "status": "confirmed",
-      "confidence": "high",
-      "sources": [
-        "cinebuds",
-        "thirasheela"
-      ],
-      "source_count": 2,
-      "availability": "streaming",
-      "tmdb_id": 342403,
-      "overview": "Sathyameva follows Advocate Rajaram, a washed-up defense lawyer haunted by his past failure to save an innocent client. When a dying man dismissed by everyone as mad begs him to find a daughter who vanished 20 years ago, Rajaram takes on the case. Filing a habeas corpus petition, his investigation leads him through an orphanage and an old, buried police file, uncovering dark secrets that powerful figures want to keep hidden. Through intense courtroom battles, the search for the missing woman becomes Rajaram's ultimate shot at justice and personal redemption.",
-      "poster_url": "https://image.tmdb.org/t/p/w500/bRjvdI2sJvZe7skeWdgj0VmL9v9.jpg",
-      "backdrop_url": "https://image.tmdb.org/t/p/w780/r3FO3HeiFL3Tx8GSYt4LJVXhb5x.jpg",
-      "rating": 3.0
     },
     {
       "id": "raathiri",
@@ -1180,7 +1210,12 @@
         "thirasheela"
       ],
       "source_count": 1,
-      "availability": "streaming"
+      "availability": "streaming",
+      "tmdb_id": 1234139,
+      "overview": "When a dangerous syndicate threatens his family, retired jailer Tiger Muthuvel Pandian goes undercover as a driver to battle enemies from the shadows.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/upwdEyhhYZ7pT2hD535fr2MGfpx.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w780/uxGoKyTnXylK5M4z1hyyaWbmBV7.jpg",
+      "rating": 7.5
     },
     {
       "id": "akka",
@@ -1197,7 +1232,12 @@
         "thirasheela"
       ],
       "source_count": 1,
-      "availability": "streaming"
+      "availability": "streaming",
+      "tmdb_id": 1651524,
+      "overview": "Akka Nago is a 1968 Sri Lankan film directed by Vincent David. The film stars Stanley Perera, Sandhya Kumari, Joe Abeywickrama, Dommie Jayawardena, D. R. Nanayakkara, David Dharmakeerthi, Piyadasa Wijekoon. Released on 2 May. The film was produced in Sri Lanka.",
+      "poster_url": null,
+      "backdrop_url": null,
+      "rating": 0.0
     },
     {
       "id": "dorothy",
@@ -1214,7 +1254,13 @@
         "thirasheela"
       ],
       "source_count": 1,
-      "availability": "streaming"
+      "availability": "streaming",
+      "tmdb_id": 1578079,
+      "overview": "In rural Tamil Nadu, two inseparable childhood friends navigate a world shaped by caste, violence and toxic masculinity, until a compassionate woman enters their lives and quietly challenges the social order around them.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/o3r5DmWhOKdFmeIUoRJj4CvCqOP.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w780/wlJmF47IHYwzVpG1qA6aYA0UHj.jpg",
+      "rating": 7.896,
+      "trailer_url": "https://www.youtube.com/watch?v=jcBG6U5iX8Y"
     }
   ]
 }

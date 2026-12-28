@@ -1,6 +1,6 @@
 {
   "year": 2026,
-  "updated_at_ist": "2026-12-28T00:24:12.098347+05:30",
+  "updated_at_ist": "2026-12-28T05:55:26.606687+05:30",
   "total_movies": 57,
   "movies": [
     {
@@ -138,7 +138,7 @@
       "overview": "A girl from a remote village dreams of becoming an astronaut and wishes to defy the odds and doubts from those around her.",
       "poster_url": "https://image.tmdb.org/t/p/w500/tN7NLrqxwhDsAgXuJSMg3CPmtTj.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/7lprnGJoCmYKaD0Bk5ujodb6YDB.jpg",
-      "rating": 8.125,
+      "rating": 8.1,
       "trailer_url": "https://www.youtube.com/watch?v=qeKB7vEpcM8"
     },
     {
@@ -434,7 +434,7 @@
       "overview": "An ancient epic follows a young prince and princess whose marriage and subsequent exile mark the beginning of a legendary journey. Their story of love, duty and destiny sets the stage for greater challenges ahead.",
       "poster_url": "https://image.tmdb.org/t/p/w500/vBQ7wks68OhJKlb3RnXSl2yXBXK.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/ks72NqTPhpupk207NXiqmZIQQVI.jpg",
-      "rating": 7.409,
+      "rating": 7.434,
       "trailer_url": "https://www.youtube.com/watch?v=AYkPRN874m8"
     },
     {

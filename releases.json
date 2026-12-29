@@ -1,6 +1,6 @@
 {
-  "updated_at_ist": "2026-12-29T19:46:47.637790+05:30",
-  "total_movies": 20,
+  "updated_at_ist": "2026-12-30T00:01:20.456771+05:30",
+  "total_movies": 19,
   "movies": [
     {
       "id": "mayan",
@@ -200,7 +200,7 @@
       "overview": "An ancient epic follows a young prince and princess whose marriage and subsequent exile mark the beginning of a legendary journey. Their story of love, duty and destiny sets the stage for greater challenges ahead.",
       "poster_url": "https://image.tmdb.org/t/p/w500/vBQ7wks68OhJKlb3RnXSl2yXBXK.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/ks72NqTPhpupk207NXiqmZIQQVI.jpg",
-      "rating": 7.5,
+      "rating": 7.47,
       "trailer_url": "https://www.youtube.com/watch?v=AYkPRN874m8"
     },
     {
@@ -428,28 +428,6 @@
       "poster_url": "https://image.tmdb.org/t/p/w500/upwdEyhhYZ7pT2hD535fr2MGfpx.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/uxGoKyTnXylK5M4z1hyyaWbmBV7.jpg",
       "rating": 7.5
-    },
-    {
-      "id": "akka",
-      "title": "Akka",
-      "media_type": "movie",
-      "language": "Malayalam",
-      "dubbed_languages": [],
-      "release_date": "2026-10-30",
-      "release_time_ist": "12:30",
-      "platform": "Netflix",
-      "status": "expected",
-      "confidence": "medium",
-      "sources": [
-        "thirasheela"
-      ],
-      "source_count": 1,
-      "availability": "streaming",
-      "tmdb_id": 1651524,
-      "overview": "Akka Nago is a 1968 Sri Lankan film directed by Vincent David. The film stars Stanley Perera, Sandhya Kumari, Joe Abeywickrama, Dommie Jayawardena, D. R. Nanayakkara, David Dharmakeerthi, Piyadasa Wijekoon. Released on 2 May. The film was produced in Sri Lanka.",
-      "poster_url": null,
-      "backdrop_url": null,
-      "rating": 0.0
     }
   ]
 }

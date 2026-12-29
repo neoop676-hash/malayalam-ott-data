@@ -1,7 +1,7 @@
 {
   "year": 2026,
-  "updated_at_ist": "2026-12-29T12:28:29.107927+05:30",
-  "total_movies": 57,
+  "updated_at_ist": "2026-12-29T18:06:05.151606+05:30",
+  "total_movies": 58,
   "movies": [
     {
       "id": "bala-369",
@@ -172,7 +172,9 @@
       "title": "Vrushakarma",
       "media_type": "movie",
       "language": "Telugu",
-      "dubbed_languages": [],
+      "dubbed_languages": [
+        "Malayalam"
+      ],
       "release_date": "2026-12-25",
       "release_time_ist": "00:00",
       "platform": "ZEE5",
@@ -195,7 +197,9 @@
       "title": "Haiwaan",
       "media_type": "movie",
       "language": "Hindi",
-      "dubbed_languages": [],
+      "dubbed_languages": [
+        "Malayalam"
+      ],
       "release_date": "2026-12-25",
       "release_time_ist": "00:00",
       "platform": "SonyLIV",
@@ -330,6 +334,28 @@
       "backdrop_url": "https://image.tmdb.org/t/p/w780/4bNoP82L9EX7aM78tJYj9T6PPoC.jpg",
       "rating": 8.0,
       "trailer_url": "https://www.youtube.com/watch?v=43hxXUSCIYs"
+    },
+    {
+      "id": "o-m-operation-mole",
+      "title": "O.M: Operation Mole",
+      "media_type": "movie",
+      "language": "Malayalam",
+      "dubbed_languages": [],
+      "release_date": "2026-12-18",
+      "release_time_ist": "12:30",
+      "platform": "Netflix",
+      "status": "expected",
+      "confidence": "medium",
+      "sources": [
+        "thirasheela"
+      ],
+      "source_count": 1,
+      "availability": "streaming",
+      "tmdb_id": 1384528,
+      "overview": "Set across the temple corridors of Tirupati and Tiruvannamalai, an elite undercover operative infiltrates a sprawling transnational red sanders syndicate. As criminal politics escalate, a covert task force launches Operation Mole to dismantle the cartel from within.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/gWWedXJXLrEaKCTrC4nMPPumDSb.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w780/j5jCctDZAN1uV0NJGnikQ9O38kr.jpg",
+      "rating": 7.5
     },
     {
       "id": "melcow-pondicherry",
@@ -898,12 +924,13 @@
       "release_date": "2026-12-04",
       "release_time_ist": "00:00",
       "platform": "JioHotstar",
-      "status": "expected",
-      "confidence": "medium",
+      "status": "confirmed",
+      "confidence": "high",
       "sources": [
-        "cinebuds"
+        "cinebuds",
+        "thirasheela"
       ],
-      "source_count": 1,
+      "source_count": 2,
       "availability": "streaming",
       "tmdb_id": 1327835,
       "overview": "A queen sacrifices herself to protect her son, the prince, from invading enemies.Mookuthi Amman returns to protect the child and confronts a mysterious woman who embodies a new and dangerous evil.",

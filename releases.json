@@ -1,6 +1,6 @@
 {
-  "updated_at_ist": "2026-12-29T00:00:03.068144+05:30",
-  "total_movies": 56,
+  "updated_at_ist": "2026-12-29T06:14:53.102863+05:30",
+  "total_movies": 54,
   "movies": [
     {
       "id": "dada",
@@ -95,6 +95,95 @@
       "rating": 6.0
     },
     {
+      "id": "bala-369",
+      "title": "Bala 369 (Atajani Kaanche)",
+      "media_type": "movie",
+      "language": "Telugu",
+      "dubbed_languages": [],
+      "release_date": "2026-12-31",
+      "release_time_ist": "00:00",
+      "platform": "Sun NXT",
+      "status": "expected",
+      "confidence": "medium",
+      "sources": [
+        "cinebuds"
+      ],
+      "source_count": 1,
+      "availability": "upcoming",
+      "tmdb_id": 1842641,
+      "overview": "Bala, a young village electrician leading a simple life, is taken on an extraordinary journey of love, fantasy, comedy, adventure, and mystery. As strange events connect his family's past with his village's future, he faces challenges beyond his imagination.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/lwEDBg4uTVCA1vB7F9FPDBbBDTp.jpg",
+      "backdrop_url": null,
+      "rating": 0.0
+    },
+    {
+      "id": "sahaa-life-of-sanju",
+      "title": "Sahaa – Life of Sanju",
+      "media_type": "movie",
+      "language": "Telugu",
+      "dubbed_languages": [],
+      "release_date": "2026-12-31",
+      "release_time_ist": "00:00",
+      "platform": "ETV Win",
+      "status": "expected",
+      "confidence": "medium",
+      "sources": [
+        "cinebuds"
+      ],
+      "source_count": 1,
+      "availability": "upcoming",
+      "tmdb_id": 1516092,
+      "overview": "Sanju's journey from childhood to adulthood takes an emotional turn when he meets a young woman named Sahaa, whose presence awakens nostalgic memories from his past.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/tNnSKWkROW39oxju5nxJF27prMF.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w780/wOFLBp1psWprvzpUEII70G4NQHp.jpg",
+      "rating": 0.0
+    },
+    {
+      "id": "hello-kadhal",
+      "title": "Hello Kadhal",
+      "media_type": "movie",
+      "language": "Tamil",
+      "dubbed_languages": [],
+      "release_date": "2026-12-31",
+      "release_time_ist": "00:00",
+      "platform": "ZEE5",
+      "status": "expected",
+      "confidence": "medium",
+      "sources": [
+        "cinebuds"
+      ],
+      "source_count": 1,
+      "availability": "upcoming",
+      "tmdb_id": 1596658,
+      "overview": "Three strangers Jayanthan, Veena, and Shruthi cross paths in unexpected ways, setting  off a heartwarming journey filled with laughter, emotions, and surprising connections. As their  lives intertwine, they discover the beauty of human relationships and the power of  understanding, leading to a fresh perspective on life, love, and the bonds that bring people  together.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/dtrEBOiDFwcdTb1gnxDzUsTq6q9.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w780/3opTYdoOqjJeofV2JIqPtpH2Dr0.jpg",
+      "rating": 0.0,
+      "trailer_url": "https://www.youtube.com/watch?v=w_xelqOAdRk"
+    },
+    {
+      "id": "pinnale",
+      "title": "Pinnale",
+      "media_type": "movie",
+      "language": "Malayalam",
+      "dubbed_languages": [],
+      "release_date": "2026-12-31",
+      "release_time_ist": "00:00",
+      "platform": "Sun NXT",
+      "status": "expected",
+      "confidence": "medium",
+      "sources": [
+        "cinebuds"
+      ],
+      "source_count": 1,
+      "availability": "upcoming",
+      "tmdb_id": 1822049,
+      "overview": "",
+      "poster_url": "https://image.tmdb.org/t/p/w500/a0onlvLJdVrxbvEmKMHqj5FFBxj.jpg",
+      "backdrop_url": null,
+      "rating": 0.0
+    },
+    {
       "id": "bachelor-party-d-eux",
       "title": "Bachelor Party D'eux",
       "media_type": "movie",
@@ -161,7 +250,7 @@
       "overview": "In a desperate quest to decode ancient cave carvings, a treasure hunter hungry for untold riches, an obsessed archaeologist, and a devoted history student race against time to unravel a prophecy tied to royal lineage and the impending apocalypse, confronting the forces of destiny and evil along the way.",
       "poster_url": "https://image.tmdb.org/t/p/w500/amNYQ0qy5NNn29ZRXdy9RdwIp1G.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/dMfP4SWW2PlSqE3MOI51o4e3Via.jpg",
-      "rating": 7.2
+      "rating": 7.0
     },
     {
       "id": "haiwaan",
@@ -575,7 +664,7 @@
       "overview": "On a perilous climb across Thailand's Mount Kwan, two climbers become trapped thousands of feet above the ground, where vertigo-inducing heights, sheer exposure, and impossible odds turn every moment into a fight for survival.",
       "poster_url": "https://image.tmdb.org/t/p/w500/fgSm5ylwiXbIHn8UbUXDjk9RRu4.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/nGau0KBOaRILSK5MqFcuTfv7GMl.jpg",
-      "rating": 7.135,
+      "rating": 7.13,
       "trailer_url": "https://www.youtube.com/watch?v=Krs0VDIjhmE"
     },
     {
@@ -596,7 +685,7 @@
       "availability": "streaming",
       "tmdb_id": 1641520,
       "overview": "A young man with a compulsive stealing habit brings trouble upon his family, who must deal with the consequences of his actions.",
-      "poster_url": "https://image.tmdb.org/t/p/w500/3KrtkdQJa8QHnydwBOaaQ9oW3Lk.jpg",
+      "poster_url": "https://image.tmdb.org/t/p/w500/ycduYExZfOc2baqjNT3pUf90sQu.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/sdqt5U97QRDLMgKyn5dXfpQjrGp.jpg",
       "rating": 5.5
     },
@@ -692,7 +781,7 @@
       "overview": "A police officer investigates a young boy's disappearance and uncovers a serial murder case involving 17 other missing children in a Tamil Nadu town.",
       "poster_url": "https://image.tmdb.org/t/p/w500/hitsDI6jkuuJRdbC8KZPHeGaqb9.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/nd9flg6MHtBYxzJ1hkuuJsdZVr0.jpg",
-      "rating": 7.188
+      "rating": 6.833
     },
     {
       "id": "shabari",
@@ -831,7 +920,7 @@
       "overview": "Matt Hagen's meteoric rise from Gotham street kid to Hollywood leading man is tragically cut short when a local crime boss's actions leave him horribly disfigured. Abandoned by his team and with nothing left, Matt seeks out a cutting edge treatment that miraculously returns him to his former self… but also unexpectedly affects his grip on reality, spiraling him down a destructive path of all-consuming revenge.",
       "poster_url": "https://image.tmdb.org/t/p/w500/9l1NuFjel2j89hiuiJbsxfblqjy.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/egKlexikp6Gty2xgd7TacPnS3oF.jpg",
-      "rating": 7.7,
+      "rating": 7.728,
       "trailer_url": "https://www.youtube.com/watch?v=f7jlCqdtwdM"
     },
     {
@@ -1006,21 +1095,43 @@
       "trailer_url": "https://www.youtube.com/watch?v=dE6j4MtLTH8"
     },
     {
-      "id": "drishyam-the-conclusion",
-      "title": "Drishyam: The Conclusion",
+      "id": "aadarsha-kutumbam-house-no-47",
+      "title": "Aadarsha Kutumbam: House No. 47",
       "media_type": "movie",
-      "language": "Hindi",
+      "language": "Malayalam",
       "dubbed_languages": [],
       "release_date": "2026-11-27",
       "release_time_ist": "12:30",
       "platform": "Netflix",
-      "status": "confirmed",
-      "confidence": "high",
+      "status": "expected",
+      "confidence": "medium",
       "sources": [
-        "cinebuds",
         "thirasheela"
       ],
-      "source_count": 2,
+      "source_count": 1,
+      "availability": "streaming",
+      "tmdb_id": 1496785,
+      "overview": "A tight-knit family faces an unexpected crisis that threatens their bond, forcing them to re-evaluate their values and fight to stay united.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/uOo2T5pZmW4APO6o95yLycvTonU.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w780/86tpN3ByXC3P5lK4GYhKym0rrwo.jpg",
+      "rating": 5.25,
+      "trailer_url": "https://www.youtube.com/watch?v=Eih78UP3dag"
+    },
+    {
+      "id": "drishyam-the-conclusion",
+      "title": "Drishyam: The Conclusion",
+      "media_type": "movie",
+      "language": "Malayalam",
+      "dubbed_languages": [],
+      "release_date": "2026-11-27",
+      "release_time_ist": "12:30",
+      "platform": "Netflix",
+      "status": "expected",
+      "confidence": "medium",
+      "sources": [
+        "thirasheela"
+      ],
+      "source_count": 1,
       "availability": "streaming",
       "tmdb_id": 1269325,
       "overview": "Years after outsmarting the police, Vijay Salgaonkar's past resurfaces when a new evidence threatens to expose his secret. As the investigation reopens, he must outwit the system once again to save his family.",
@@ -1031,20 +1142,19 @@
     },
     {
       "id": "enemy-of-the-smuggler",
-      "title": "Enemy Of The Smuggler",
+      "title": "Enemy of the Smuggler",
       "media_type": "movie",
-      "language": "Tamil",
+      "language": "Malayalam",
       "dubbed_languages": [],
       "release_date": "2026-11-27",
       "release_time_ist": "00:00",
       "platform": "Sun NXT",
-      "status": "confirmed",
-      "confidence": "high",
+      "status": "expected",
+      "confidence": "medium",
       "sources": [
-        "cinebuds",
         "thirasheela"
       ],
-      "source_count": 2,
+      "source_count": 1,
       "availability": "streaming",
       "tmdb_id": 1800255,
       "overview": "Amar and his friend Dheena make a living doing odd jobs around Chennai port. Burdened by debt, Amar faces losing the house his late father built, where he lives with his mother. He and Dheena approach Lingam, a local smuggling boss, hoping to earn enough money to recover the property. Using stolen customs login details and forged clearance documents, the friends help Lingam move containers through the port. Then Lingam is entrusted with clearing a container carrying 3,000 kilograms of heroin through Mundra port in Gujarat, where a newly appointed customs officer, Murali Krishna, has tightened checks on smuggling.",
@@ -1057,18 +1167,17 @@
       "id": "hanuman-ansh",
       "title": "Hanuman Ansh",
       "media_type": "movie",
-      "language": "Hindi",
+      "language": "Malayalam",
       "dubbed_languages": [],
       "release_date": "2026-11-27",
       "release_time_ist": "00:00",
       "platform": "SonyLIV",
-      "status": "confirmed",
-      "confidence": "high",
+      "status": "expected",
+      "confidence": "medium",
       "sources": [
-        "cinebuds",
         "thirasheela"
       ],
-      "source_count": 2,
+      "source_count": 1,
       "availability": "streaming",
       "tmdb_id": 1709391,
       "overview": "A grieving boy seeks God to meet his departed mother, and in finding the divine, learns to serve humanity with miracles of love, food and silent blessings, becoming Hanuman Ansh, Neem Karoli Baba.",
@@ -1080,165 +1189,24 @@
     {
       "id": "sathyameva",
       "title": "Sathyameva",
-      "media_type": "series",
+      "media_type": "movie",
       "language": "Malayalam",
       "dubbed_languages": [],
       "release_date": "2026-11-27",
       "release_time_ist": "00:00",
       "platform": "ZEE5",
-      "status": "confirmed",
-      "confidence": "high",
+      "status": "expected",
+      "confidence": "medium",
       "sources": [
-        "cinebuds",
         "thirasheela"
       ],
-      "source_count": 2,
+      "source_count": 1,
       "availability": "streaming",
       "tmdb_id": 342403,
       "overview": "Sathyameva follows Advocate Rajaram, a washed-up defense lawyer haunted by his past failure to save an innocent client. When a dying man dismissed by everyone as mad begs him to find a daughter who vanished 20 years ago, Rajaram takes on the case. Filing a habeas corpus petition, his investigation leads him through an orphanage and an old, buried police file, uncovering dark secrets that powerful figures want to keep hidden. Through intense courtroom battles, the search for the missing woman becomes Rajaram's ultimate shot at justice and personal redemption.",
       "poster_url": "https://image.tmdb.org/t/p/w500/bRjvdI2sJvZe7skeWdgj0VmL9v9.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/r3FO3HeiFL3Tx8GSYt4LJVXhb5x.jpg",
       "rating": 3.0
-    },
-    {
-      "id": "aadarsha-kutumbam-house-no-47-ak47",
-      "title": "Aadarsha Kutumbam House No: 47 – AK47",
-      "media_type": "movie",
-      "language": "Telugu",
-      "dubbed_languages": [
-        "Malayalam"
-      ],
-      "release_date": "2026-11-27",
-      "release_time_ist": "12:30",
-      "platform": "Netflix",
-      "status": "confirmed",
-      "confidence": "high",
-      "sources": [
-        "cinebuds",
-        "thirasheela"
-      ],
-      "source_count": 2,
-      "availability": "streaming",
-      "tmdb_id": 1496785,
-      "overview": "A tight-knit family faces an unexpected crisis that threatens their bond, forcing them to re-evaluate their values and fight to stay united.",
-      "poster_url": "https://image.tmdb.org/t/p/w500/uOo2T5pZmW4APO6o95yLycvTonU.jpg",
-      "backdrop_url": "https://image.tmdb.org/t/p/w780/86tpN3ByXC3P5lK4GYhKym0rrwo.jpg",
-      "rating": 5.25,
-      "trailer_url": "https://www.youtube.com/watch?v=Eih78UP3dag"
-    },
-    {
-      "id": "corporate-love-story",
-      "title": "Corporate Love Story",
-      "media_type": "series",
-      "language": "Kannada",
-      "dubbed_languages": [],
-      "release_date": "2026-11-27",
-      "release_time_ist": "00:00",
-      "platform": "ZEE5",
-      "status": "expected",
-      "confidence": "medium",
-      "sources": [
-        "cinebuds"
-      ],
-      "source_count": 1,
-      "availability": "streaming",
-      "tmdb_id": 343707,
-      "overview": "Set inside a fast-paced Bengaluru startup working on a dating app, centering on workplace romance, career drive, and family expectations",
-      "poster_url": "https://image.tmdb.org/t/p/w500/wYbU8IZk9Le08dueKtul19Ap3td.jpg",
-      "backdrop_url": "https://image.tmdb.org/t/p/w780/yhYaepaKynbWSfsMn9c2kMNfe6V.jpg",
-      "rating": 0.0,
-      "trailer_url": "https://www.youtube.com/watch?v=nVLFL2Xy-oU"
-    },
-    {
-      "id": "america-america-2",
-      "title": "America America 2",
-      "media_type": "movie",
-      "language": "Kannada",
-      "dubbed_languages": [],
-      "release_date": "2026-11-27",
-      "release_time_ist": "00:00",
-      "platform": "Prime Video",
-      "status": "expected",
-      "confidence": "medium",
-      "sources": [
-        "cinebuds"
-      ],
-      "source_count": 1,
-      "availability": "streaming",
-      "tmdb_id": 1734726,
-      "overview": "America America 2 is an upcoming Kannada romantic entertainer film directed by Nagathihalli Chandrashekhar. The film stars Nirup Bhandari, Pruthvi Ambaar, and Shanvi Srivastava in the lead roles.",
-      "poster_url": "https://image.tmdb.org/t/p/w500/5ou1egzeC9ASFj36cj73FXSMdPk.jpg",
-      "backdrop_url": "https://image.tmdb.org/t/p/w780/sT8YwanPFQyRhKSHa4HdTZIj9mm.jpg",
-      "rating": 0.0,
-      "trailer_url": "https://www.youtube.com/watch?v=vWa2Z-wlSfs"
-    },
-    {
-      "id": "prem-keetanu",
-      "title": "Prem Keetanu",
-      "media_type": "movie",
-      "language": "Hindi",
-      "dubbed_languages": [],
-      "release_date": "2026-11-27",
-      "release_time_ist": "00:00",
-      "platform": "Prime Video",
-      "status": "expected",
-      "confidence": "medium",
-      "sources": [
-        "cinebuds"
-      ],
-      "source_count": 1,
-      "availability": "streaming",
-      "tmdb_id": 1640396,
-      "overview": "A group of young men and their turbulent college life, where bad grades and hopelessness remain in the driver's seat. Even as they pursue love, friendship and aspirations, the film promises to capture the current generation's struggles and dreams in a light-hearted yet heartfelt manner.",
-      "poster_url": "https://image.tmdb.org/t/p/w500/xUJ69TRKkK2teOmzzL6YUkVie0V.jpg",
-      "backdrop_url": "https://image.tmdb.org/t/p/w780/kFLbvQ7ZmBo4eZHk4FmA9PEWuk8.jpg",
-      "rating": 0.0,
-      "trailer_url": "https://www.youtube.com/watch?v=dIvl0OgFRRo"
-    },
-    {
-      "id": "raathiri",
-      "title": "Raathiri",
-      "media_type": "series",
-      "language": "Tamil",
-      "dubbed_languages": [],
-      "release_date": "2026-11-27",
-      "release_time_ist": "00:00",
-      "platform": "Aha",
-      "status": "expected",
-      "confidence": "medium",
-      "sources": [
-        "cinebuds"
-      ],
-      "source_count": 1,
-      "availability": "streaming",
-      "tmdb_id": 343170,
-      "overview": "A Tamil horror anthology featuring four chilling stories of ordinary people haunted by the supernatural. From a forbidden hospital room to a mysterious apartment presence and dark family secrets, each story unfolds a terrifying journey of love, guilt, betrayal and fear, where survival means confronting the unknown.",
-      "poster_url": "https://image.tmdb.org/t/p/w500/bJVFaKKTcDp8IgVGi3ZzJ0tZiF8.jpg",
-      "backdrop_url": "https://image.tmdb.org/t/p/w780/l32bayXCeMh0nE4NJPGNepTuQQ1.jpg",
-      "rating": 0.0
-    },
-    {
-      "id": "octopus",
-      "title": "Octopus",
-      "media_type": "series",
-      "language": "Tamil",
-      "dubbed_languages": [],
-      "release_date": "2026-11-27",
-      "release_time_ist": "00:00",
-      "platform": "ZEE5",
-      "status": "expected",
-      "confidence": "medium",
-      "sources": [
-        "cinebuds"
-      ],
-      "source_count": 1,
-      "availability": "streaming",
-      "tmdb_id": 336091,
-      "overview": "When newlyweds Varun and Nikitha move into a close-knit street, crime podcaster Archana and the neighbors soon suspect Nikitha is suffering severe domestic abuse.",
-      "poster_url": "https://image.tmdb.org/t/p/w500/p7CW4U0UMYoFOVe1omvzqTlXseL.jpg",
-      "backdrop_url": "https://image.tmdb.org/t/p/w780/vcg6tKuLKfCT8olVDelQIbKMQYQ.jpg",
-      "rating": 5.0,
-      "trailer_url": "https://www.youtube.com/watch?v=6pCmdoVdnpk"
     },
     {
       "id": "pantham",
@@ -1262,29 +1230,6 @@
       "backdrop_url": "https://image.tmdb.org/t/p/w780/cvwNBJH1l5v5Dhki0sOsjzzdHLm.jpg",
       "rating": 0.0,
       "trailer_url": "https://www.youtube.com/watch?v=rjJ2oUsxamY"
-    },
-    {
-      "id": "spark",
-      "title": "Spark",
-      "media_type": "movie",
-      "language": "Kannada",
-      "dubbed_languages": [],
-      "release_date": "2026-11-25",
-      "release_time_ist": "00:00",
-      "platform": "Prime Video",
-      "status": "expected",
-      "confidence": "medium",
-      "sources": [
-        "cinebuds"
-      ],
-      "source_count": 1,
-      "availability": "streaming",
-      "tmdb_id": 1754121,
-      "overview": "An investigative journalist takes on a massive bank scam, challenging a powerful cop in the process. As he digs deeper , he uncovers a deadly conspiracy that leads straight to the hidden mastermind behind it all.",
-      "poster_url": "https://image.tmdb.org/t/p/w500/yDuNN5wL5esOvOawrMNEraTJJ4C.jpg",
-      "backdrop_url": "https://image.tmdb.org/t/p/w780/yxjtZOYV9toUc7Ew2ipZYFDh5Dv.jpg",
-      "rating": 0.0,
-      "trailer_url": "https://www.youtube.com/watch?v=BeqnHmTBJ7E"
     },
     {
       "id": "jailer-2",

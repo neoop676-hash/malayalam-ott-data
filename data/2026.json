@@ -1,8 +1,97 @@
 {
   "year": 2026,
-  "updated_at_ist": "2026-12-29T00:00:03.068144+05:30",
-  "total_movies": 53,
+  "updated_at_ist": "2026-12-29T06:14:53.102863+05:30",
+  "total_movies": 57,
   "movies": [
+    {
+      "id": "bala-369",
+      "title": "Bala 369 (Atajani Kaanche)",
+      "media_type": "movie",
+      "language": "Telugu",
+      "dubbed_languages": [],
+      "release_date": "2026-12-31",
+      "release_time_ist": "00:00",
+      "platform": "Sun NXT",
+      "status": "expected",
+      "confidence": "medium",
+      "sources": [
+        "cinebuds"
+      ],
+      "source_count": 1,
+      "availability": "upcoming",
+      "tmdb_id": 1842641,
+      "overview": "Bala, a young village electrician leading a simple life, is taken on an extraordinary journey of love, fantasy, comedy, adventure, and mystery. As strange events connect his family's past with his village's future, he faces challenges beyond his imagination.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/lwEDBg4uTVCA1vB7F9FPDBbBDTp.jpg",
+      "backdrop_url": null,
+      "rating": 0.0
+    },
+    {
+      "id": "sahaa-life-of-sanju",
+      "title": "Sahaa – Life of Sanju",
+      "media_type": "movie",
+      "language": "Telugu",
+      "dubbed_languages": [],
+      "release_date": "2026-12-31",
+      "release_time_ist": "00:00",
+      "platform": "ETV Win",
+      "status": "expected",
+      "confidence": "medium",
+      "sources": [
+        "cinebuds"
+      ],
+      "source_count": 1,
+      "availability": "upcoming",
+      "tmdb_id": 1516092,
+      "overview": "Sanju's journey from childhood to adulthood takes an emotional turn when he meets a young woman named Sahaa, whose presence awakens nostalgic memories from his past.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/tNnSKWkROW39oxju5nxJF27prMF.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w780/wOFLBp1psWprvzpUEII70G4NQHp.jpg",
+      "rating": 0.0
+    },
+    {
+      "id": "hello-kadhal",
+      "title": "Hello Kadhal",
+      "media_type": "movie",
+      "language": "Tamil",
+      "dubbed_languages": [],
+      "release_date": "2026-12-31",
+      "release_time_ist": "00:00",
+      "platform": "ZEE5",
+      "status": "expected",
+      "confidence": "medium",
+      "sources": [
+        "cinebuds"
+      ],
+      "source_count": 1,
+      "availability": "upcoming",
+      "tmdb_id": 1596658,
+      "overview": "Three strangers Jayanthan, Veena, and Shruthi cross paths in unexpected ways, setting  off a heartwarming journey filled with laughter, emotions, and surprising connections. As their  lives intertwine, they discover the beauty of human relationships and the power of  understanding, leading to a fresh perspective on life, love, and the bonds that bring people  together.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/dtrEBOiDFwcdTb1gnxDzUsTq6q9.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w780/3opTYdoOqjJeofV2JIqPtpH2Dr0.jpg",
+      "rating": 0.0,
+      "trailer_url": "https://www.youtube.com/watch?v=w_xelqOAdRk"
+    },
+    {
+      "id": "pinnale",
+      "title": "Pinnale",
+      "media_type": "movie",
+      "language": "Malayalam",
+      "dubbed_languages": [],
+      "release_date": "2026-12-31",
+      "release_time_ist": "00:00",
+      "platform": "Sun NXT",
+      "status": "expected",
+      "confidence": "medium",
+      "sources": [
+        "cinebuds"
+      ],
+      "source_count": 1,
+      "availability": "upcoming",
+      "tmdb_id": 1822049,
+      "overview": "",
+      "poster_url": "https://image.tmdb.org/t/p/w500/a0onlvLJdVrxbvEmKMHqj5FFBxj.jpg",
+      "backdrop_url": null,
+      "rating": 0.0
+    },
     {
       "id": "aot-aakasamlo-oka-tara",
       "title": "AOT – Aakasamlo Oka Tara",
@@ -945,7 +1034,9 @@
       "title": "Drishyam: The Conclusion",
       "media_type": "movie",
       "language": "Hindi",
-      "dubbed_languages": [],
+      "dubbed_languages": [
+        "Malayalam"
+      ],
       "release_date": "2026-11-27",
       "release_time_ist": "12:30",
       "platform": "Netflix",
@@ -969,7 +1060,9 @@
       "title": "Enemy Of The Smuggler",
       "media_type": "movie",
       "language": "Tamil",
-      "dubbed_languages": [],
+      "dubbed_languages": [
+        "Malayalam"
+      ],
       "release_date": "2026-11-27",
       "release_time_ist": "00:00",
       "platform": "Sun NXT",
@@ -993,7 +1086,9 @@
       "title": "Hanuman Ansh",
       "media_type": "movie",
       "language": "Hindi",
-      "dubbed_languages": [],
+      "dubbed_languages": [
+        "Malayalam"
+      ],
       "release_date": "2026-11-27",
       "release_time_ist": "00:00",
       "platform": "SonyLIV",

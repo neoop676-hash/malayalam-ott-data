@@ -1,5 +1,5 @@
 {
-  "updated_at_ist": "2026-12-30T00:01:20.456771+05:30",
+  "updated_at_ist": "2026-12-30T05:55:36.101078+05:30",
   "total_movies": 19,
   "movies": [
     {
@@ -66,7 +66,7 @@
       "overview": "A girl from a remote village dreams of becoming an astronaut and wishes to defy the odds and doubts from those around her.",
       "poster_url": "https://image.tmdb.org/t/p/w500/tN7NLrqxwhDsAgXuJSMg3CPmtTj.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/7lprnGJoCmYKaD0Bk5ujodb6YDB.jpg",
-      "rating": 8.2,
+      "rating": 8.071,
       "trailer_url": "https://www.youtube.com/watch?v=qeKB7vEpcM8"
     },
     {
@@ -89,7 +89,7 @@
       "overview": "Samson Joseph is an aspiring filmmaker, who fails to find a breakthrough in his career. One day, an unexpected event takes place in his life, completely changing his destiny.",
       "poster_url": "https://image.tmdb.org/t/p/w500/bLZt3m1itByeC8PubRkRQ3Lmqey.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/ravPP5uoZIHsjp4ed6qw38MSOaw.jpg",
-      "rating": 6.357
+      "rating": 6.4
     },
     {
       "id": "vrushakarma",
@@ -111,7 +111,7 @@
       "overview": "In a desperate quest to decode ancient cave carvings, a treasure hunter hungry for untold riches, an obsessed archaeologist, and a devoted history student race against time to unravel a prophecy tied to royal lineage and the impending apocalypse, confronting the forces of destiny and evil along the way.",
       "poster_url": "https://image.tmdb.org/t/p/w500/amNYQ0qy5NNn29ZRXdy9RdwIp1G.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/dMfP4SWW2PlSqE3MOI51o4e3Via.jpg",
-      "rating": 7.0
+      "rating": 6.667
     },
     {
       "id": "haiwaan",
@@ -156,7 +156,7 @@
       "overview": "Madhu, a school bus driver in Kochi, whose peaceful life takes an unexpected turn when the Kerala Police reopen a 23-year-old cold case involving a missing girl.",
       "poster_url": "https://image.tmdb.org/t/p/w500/3AwDx1ltLo7ueIe625XyfBeVuu1.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/79U66ITUw5N0mbJ6v7s1BntJsv5.jpg",
-      "rating": 7.5
+      "rating": 7.3
     },
     {
       "id": "o-m-operation-mole",
@@ -200,7 +200,7 @@
       "overview": "An ancient epic follows a young prince and princess whose marriage and subsequent exile mark the beginning of a legendary journey. Their story of love, duty and destiny sets the stage for greater challenges ahead.",
       "poster_url": "https://image.tmdb.org/t/p/w500/vBQ7wks68OhJKlb3RnXSl2yXBXK.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/ks72NqTPhpupk207NXiqmZIQQVI.jpg",
-      "rating": 7.47,
+      "rating": 7.459,
       "trailer_url": "https://www.youtube.com/watch?v=AYkPRN874m8"
     },
     {
@@ -290,7 +290,7 @@
       "overview": "A tight-knit family faces an unexpected crisis that threatens their bond, forcing them to re-evaluate their values and fight to stay united.",
       "poster_url": "https://image.tmdb.org/t/p/w500/uOo2T5pZmW4APO6o95yLycvTonU.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/86tpN3ByXC3P5lK4GYhKym0rrwo.jpg",
-      "rating": 5.25,
+      "rating": 5.2,
       "trailer_url": "https://www.youtube.com/watch?v=Eih78UP3dag"
     },
     {

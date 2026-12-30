@@ -1,8 +1,30 @@
 {
   "year": 2027,
-  "updated_at_ist": "2026-12-30T07:46:09.001950+05:30",
-  "total_movies": 4,
+  "updated_at_ist": "2026-12-30T12:12:32.650238+05:30",
+  "total_movies": 5,
   "movies": [
+    {
+      "id": "train",
+      "title": "Train",
+      "media_type": "movie",
+      "language": "Tamil",
+      "dubbed_languages": [],
+      "release_date": "2027-01-15",
+      "release_time_ist": "00:00",
+      "platform": "Prime Video",
+      "status": "expected",
+      "confidence": "medium",
+      "sources": [
+        "cinebuds"
+      ],
+      "source_count": 1,
+      "availability": "upcoming",
+      "tmdb_id": 1213227,
+      "overview": "A grieving man is pulled into a deadly murder investigation aboard a speeding express train.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/kdR0jx7i8AmRn3UijWLb9j7osi2.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w780/fUoV7p1nzoajpGFsEMRfAPD4T8.jpg",
+      "rating": 8.0
+    },
     {
       "id": "dada",
       "title": "Dada",

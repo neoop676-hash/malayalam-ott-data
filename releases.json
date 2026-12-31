@@ -1,5 +1,5 @@
 {
-  "updated_at_ist": "2026-12-31T05:56:01.090078+05:30",
+  "updated_at_ist": "2026-12-31T07:46:27.173143+05:30",
   "total_movies": 55,
   "movies": [
     {
@@ -180,7 +180,7 @@
       "overview": "Three strangers Jayanthan, Veena, and Shruthi cross paths in unexpected ways, setting  off a heartwarming journey filled with laughter, emotions, and surprising connections. As their  lives intertwine, they discover the beauty of human relationships and the power of  understanding, leading to a fresh perspective on life, love, and the bonds that bring people  together.",
       "poster_url": "https://image.tmdb.org/t/p/w500/dtrEBOiDFwcdTb1gnxDzUsTq6q9.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/3opTYdoOqjJeofV2JIqPtpH2Dr0.jpg",
-      "rating": 0.0,
+      "rating": 10.0,
       "trailer_url": "https://www.youtube.com/watch?v=w_xelqOAdRk"
     },
     {
@@ -775,7 +775,7 @@
       "overview": "A new bride's arrival turns a turbulent household in Meerut into a picture of domestic harmony, until her brother-in-law grows convinced that his seemingly perfect sister-in-law is secretly a witch.",
       "poster_url": "https://image.tmdb.org/t/p/w500/aZEKuzGt7ObqoKjTM4kcMd0klYy.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/vodgHodsVp7tUeoyZMhanADnXUy.jpg",
-      "rating": 4.6
+      "rating": 4.731
     },
     {
       "id": "itllu-arjuna",

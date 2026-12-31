@@ -1,6 +1,6 @@
 {
   "year": 2026,
-  "updated_at_ist": "2026-12-31T05:56:01.090078+05:30",
+  "updated_at_ist": "2026-12-31T07:46:27.173143+05:30",
   "total_movies": 58,
   "movies": [
     {
@@ -67,7 +67,7 @@
       "overview": "Three strangers Jayanthan, Veena, and Shruthi cross paths in unexpected ways, setting  off a heartwarming journey filled with laughter, emotions, and surprising connections. As their  lives intertwine, they discover the beauty of human relationships and the power of  understanding, leading to a fresh perspective on life, love, and the bonds that bring people  together.",
       "poster_url": "https://image.tmdb.org/t/p/w500/dtrEBOiDFwcdTb1gnxDzUsTq6q9.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/3opTYdoOqjJeofV2JIqPtpH2Dr0.jpg",
-      "rating": 0.0,
+      "rating": 10.0,
       "trailer_url": "https://www.youtube.com/watch?v=w_xelqOAdRk"
     },
     {

@@ -1,5 +1,5 @@
 {
-  "updated_at_ist": "2026-12-30T23:57:21.260841+05:30",
+  "updated_at_ist": "2026-12-31T05:56:01.090078+05:30",
   "total_movies": 55,
   "movies": [
     {
@@ -114,7 +114,7 @@
       "overview": "Krishna writes edgy and raunchy books under his wife Rukmini's name as a pseudonym, concealing his identity as the true author behind the provocative novels.",
       "poster_url": "https://image.tmdb.org/t/p/w500/sbm8Rcs9ba0jVO7eAB0efNq6qMi.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/zM8b3Zq2dAswk4kpGYvG9Y2A0Bb.jpg",
-      "rating": 6.0
+      "rating": 8.0
     },
     {
       "id": "bala-369",
@@ -131,7 +131,7 @@
         "cinebuds"
       ],
       "source_count": 1,
-      "availability": "upcoming",
+      "availability": "streaming",
       "tmdb_id": 1842641,
       "overview": "Bala, a young village electrician leading a simple life, is taken on an extraordinary journey of love, fantasy, comedy, adventure, and mystery. As strange events connect his family's past with his village's future, he faces challenges beyond his imagination.",
       "poster_url": "https://image.tmdb.org/t/p/w500/lwEDBg4uTVCA1vB7F9FPDBbBDTp.jpg",
@@ -153,7 +153,7 @@
         "cinebuds"
       ],
       "source_count": 1,
-      "availability": "upcoming",
+      "availability": "streaming",
       "tmdb_id": 1516092,
       "overview": "Sanju's journey from childhood to adulthood takes an emotional turn when he meets a young woman named Sahaa, whose presence awakens nostalgic memories from his past.",
       "poster_url": "https://image.tmdb.org/t/p/w500/tNnSKWkROW39oxju5nxJF27prMF.jpg",
@@ -175,7 +175,7 @@
         "cinebuds"
       ],
       "source_count": 1,
-      "availability": "upcoming",
+      "availability": "streaming",
       "tmdb_id": 1596658,
       "overview": "Three strangers Jayanthan, Veena, and Shruthi cross paths in unexpected ways, setting  off a heartwarming journey filled with laughter, emotions, and surprising connections. As their  lives intertwine, they discover the beauty of human relationships and the power of  understanding, leading to a fresh perspective on life, love, and the bonds that bring people  together.",
       "poster_url": "https://image.tmdb.org/t/p/w500/dtrEBOiDFwcdTb1gnxDzUsTq6q9.jpg",
@@ -198,7 +198,7 @@
         "cinebuds"
       ],
       "source_count": 1,
-      "availability": "upcoming",
+      "availability": "streaming",
       "tmdb_id": 1822049,
       "overview": "",
       "poster_url": "https://image.tmdb.org/t/p/w500/a0onlvLJdVrxbvEmKMHqj5FFBxj.jpg",
@@ -324,7 +324,7 @@
       "overview": "A girl from a remote village dreams of becoming an astronaut and wishes to defy the odds and doubts from those around her.",
       "poster_url": "https://image.tmdb.org/t/p/w500/tN7NLrqxwhDsAgXuJSMg3CPmtTj.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/7lprnGJoCmYKaD0Bk5ujodb6YDB.jpg",
-      "rating": 8.167,
+      "rating": 8.147,
       "trailer_url": "https://www.youtube.com/watch?v=qeKB7vEpcM8"
     },
     {
@@ -637,7 +637,7 @@
       "overview": "Cornered and on the run, master thief Neha faces vengeful enemies who blackmail her into pulling off an impossible cruise heist: swiping a royal crown.",
       "poster_url": "https://image.tmdb.org/t/p/w500/9SmqfBuxlnybVeeV0IziY4N2rCv.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/hflmFzOxsxxBrHifrGfMiohqJEw.jpg",
-      "rating": 4.7,
+      "rating": 4.818,
       "trailer_url": "https://www.youtube.com/watch?v=-ETeqJjZlKs"
     },
     {
@@ -964,7 +964,7 @@
       "overview": "Matt Hagen's meteoric rise from Gotham street kid to Hollywood leading man is tragically cut short when a local crime boss's actions leave him horribly disfigured. Abandoned by his team and with nothing left, Matt seeks out a cutting edge treatment that miraculously returns him to his former self… but also unexpectedly affects his grip on reality, spiraling him down a destructive path of all-consuming revenge.",
       "poster_url": "https://image.tmdb.org/t/p/w500/9l1NuFjel2j89hiuiJbsxfblqjy.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/egKlexikp6Gty2xgd7TacPnS3oF.jpg",
-      "rating": 7.722,
+      "rating": 7.717,
       "trailer_url": "https://www.youtube.com/watch?v=f7jlCqdtwdM"
     },
     {

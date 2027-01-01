@@ -1,6 +1,6 @@
 {
   "year": 2027,
-  "updated_at_ist": "2027-01-01T12:16:35.844883+05:30",
+  "updated_at_ist": "2027-01-01T18:02:57.303424+05:30",
   "total_movies": 6,
   "movies": [
     {
@@ -58,12 +58,13 @@
       "release_date": "2027-01-08",
       "release_time_ist": "00:00",
       "platform": "JioHotstar",
-      "status": "expected",
-      "confidence": "medium",
+      "status": "confirmed",
+      "confidence": "high",
       "sources": [
+        "cinebuds",
         "thirasheela"
       ],
-      "source_count": 1,
+      "source_count": 2,
       "availability": "upcoming",
       "tmdb_id": 1244711,
       "overview": "A group of close-knit childhood friends reunite in their picturesque hometown for an elaborate, week-long wedding celebration. As old sparks fly and long-buried secrets surface, the joyful occasion quickly turns chaotic, forcing the friends to confront unresolved heartbreaks, career anxieties, and the changing dynamics of their relationships.",

@@ -1,6 +1,6 @@
 {
-  "updated_at_ist": "2027-01-01T07:52:21.096217+05:30",
-  "total_movies": 55,
+  "updated_at_ist": "2027-01-01T12:16:35.844883+05:30",
+  "total_movies": 56,
   "movies": [
     {
       "id": "train",
@@ -49,6 +49,28 @@
       "rating": 0.0
     },
     {
+      "id": "many-many-happy-returns",
+      "title": "Many Many Happy Returns",
+      "media_type": "movie",
+      "language": "Malayalam",
+      "dubbed_languages": [],
+      "release_date": "2027-01-08",
+      "release_time_ist": "00:00",
+      "platform": "JioHotstar",
+      "status": "expected",
+      "confidence": "medium",
+      "sources": [
+        "thirasheela"
+      ],
+      "source_count": 1,
+      "availability": "upcoming",
+      "tmdb_id": 1244711,
+      "overview": "A group of close-knit childhood friends reunite in their picturesque hometown for an elaborate, week-long wedding celebration. As old sparks fly and long-buried secrets surface, the joyful occasion quickly turns chaotic, forcing the friends to confront unresolved heartbreaks, career anxieties, and the changing dynamics of their relationships.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/aAgyFlKnxmDTpJ2uEPXCAYKkBXA.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w780/jm0RHq7CUKTbC3fZHiT2RinzYHh.jpg",
+      "rating": 0.0
+    },
+    {
       "id": "idupu-kayitham",
       "title": "Idupu Kayitham",
       "media_type": "movie",
@@ -90,7 +112,7 @@
       "availability": "streaming",
       "tmdb_id": 1654912,
       "overview": "Jeson, a struggling police officer investigates a mysterious case and must confront reverse worshippers who travel through society's dark paths.",
-      "poster_url": "https://image.tmdb.org/t/p/w500/rpDMyzBdN2MjJmpFdosPCVqtxI3.jpg",
+      "poster_url": "https://image.tmdb.org/t/p/w500/fuJCtKp5eoNNJR00mzrxKXVAOFZ.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/osNn5MDd1UjBuxYuaLNITPiurIK.jpg",
       "rating": 6.7
     },
@@ -348,7 +370,7 @@
       "overview": "Madhu, a school bus driver in Kochi, whose peaceful life takes an unexpected turn when the Kerala Police reopen a 23-year-old cold case involving a missing girl.",
       "poster_url": "https://image.tmdb.org/t/p/w500/3AwDx1ltLo7ueIe625XyfBeVuu1.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/79U66ITUw5N0mbJ6v7s1BntJsv5.jpg",
-      "rating": 7.545
+      "rating": 7.5
     },
     {
       "id": "pehla-pyaar-doosri-baar",
@@ -1182,7 +1204,7 @@
       "overview": "Years after outsmarting the police, Vijay Salgaonkar's past resurfaces when a new evidence threatens to expose his secret. As the investigation reopens, he must outwit the system once again to save his family.",
       "poster_url": "https://image.tmdb.org/t/p/w500/6IEboqn0dKnUbu1AlWPuXLzgEtu.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/slSC0xYHynkHAwIdLPqfW9Blcow.jpg",
-      "rating": 7.638,
+      "rating": 7.646,
       "trailer_url": "https://www.youtube.com/watch?v=MFQFxsDWbA8"
     },
     {

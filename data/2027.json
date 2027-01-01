@@ -1,7 +1,7 @@
 {
   "year": 2027,
-  "updated_at_ist": "2027-01-01T07:52:21.096217+05:30",
-  "total_movies": 5,
+  "updated_at_ist": "2027-01-01T12:16:35.844883+05:30",
+  "total_movies": 6,
   "movies": [
     {
       "id": "train",
@@ -47,6 +47,28 @@
       "overview": "A stylish and uncompromising underworld don aggressively conquers the lawless Mumbai streets, weaponizing his fierce trademark justice to systematically dismantle a lethal corporate criminal syndicate.",
       "poster_url": "https://image.tmdb.org/t/p/w500/uE3exzMcZxMW4ExaeQH4sdUCLnO.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/exuq2mg08YKcQnYp8dslj6P4VnK.jpg",
+      "rating": 0.0
+    },
+    {
+      "id": "many-many-happy-returns",
+      "title": "Many Many Happy Returns",
+      "media_type": "movie",
+      "language": "Malayalam",
+      "dubbed_languages": [],
+      "release_date": "2027-01-08",
+      "release_time_ist": "00:00",
+      "platform": "JioHotstar",
+      "status": "expected",
+      "confidence": "medium",
+      "sources": [
+        "thirasheela"
+      ],
+      "source_count": 1,
+      "availability": "upcoming",
+      "tmdb_id": 1244711,
+      "overview": "A group of close-knit childhood friends reunite in their picturesque hometown for an elaborate, week-long wedding celebration. As old sparks fly and long-buried secrets surface, the joyful occasion quickly turns chaotic, forcing the friends to confront unresolved heartbreaks, career anxieties, and the changing dynamics of their relationships.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/aAgyFlKnxmDTpJ2uEPXCAYKkBXA.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w780/jm0RHq7CUKTbC3fZHiT2RinzYHh.jpg",
       "rating": 0.0
     },
     {

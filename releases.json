@@ -1,5 +1,5 @@
 {
-  "updated_at_ist": "2027-01-01T18:02:57.303424+05:30",
+  "updated_at_ist": "2027-01-01T19:46:04.077084+05:30",
   "total_movies": 55,
   "movies": [
     {
@@ -203,7 +203,7 @@
       "overview": "Three strangers Jayanthan, Veena, and Shruthi cross paths in unexpected ways, setting  off a heartwarming journey filled with laughter, emotions, and surprising connections. As their  lives intertwine, they discover the beauty of human relationships and the power of  understanding, leading to a fresh perspective on life, love, and the bonds that bring people  together.",
       "poster_url": "https://image.tmdb.org/t/p/w500/jxUi4nDuWq8qz49B3D1rxU9AvRm.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/3opTYdoOqjJeofV2JIqPtpH2Dr0.jpg",
-      "rating": 10.0,
+      "rating": 7.5,
       "trailer_url": "https://www.youtube.com/watch?v=w_xelqOAdRk"
     },
     {
@@ -731,7 +731,7 @@
       "overview": "On a perilous climb across Thailand's Mount Kwan, two climbers become trapped thousands of feet above the ground, where vertigo-inducing heights, sheer exposure, and impossible odds turn every moment into a fight for survival.",
       "poster_url": "https://image.tmdb.org/t/p/w500/fgSm5ylwiXbIHn8UbUXDjk9RRu4.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/nGau0KBOaRILSK5MqFcuTfv7GMl.jpg",
-      "rating": 7.11,
+      "rating": 7.105,
       "trailer_url": "https://www.youtube.com/watch?v=Krs0VDIjhmE"
     },
     {

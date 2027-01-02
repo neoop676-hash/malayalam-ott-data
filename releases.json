@@ -1,5 +1,5 @@
 {
-  "updated_at_ist": "2027-01-02T07:41:30.863546+05:30",
+  "updated_at_ist": "2027-01-02T11:56:40.455527+05:30",
   "total_movies": 55,
   "movies": [
     {
@@ -348,7 +348,7 @@
       "overview": "A girl from a remote village dreams of becoming an astronaut and wishes to defy the odds and doubts from those around her.",
       "poster_url": "https://image.tmdb.org/t/p/w500/tN7NLrqxwhDsAgXuJSMg3CPmtTj.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/7lprnGJoCmYKaD0Bk5ujodb6YDB.jpg",
-      "rating": 8.175,
+      "rating": 8.2,
       "trailer_url": "https://www.youtube.com/watch?v=qeKB7vEpcM8"
     },
     {

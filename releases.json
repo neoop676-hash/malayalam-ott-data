@@ -1,5 +1,5 @@
 {
-  "updated_at_ist": "2027-01-02T17:53:20.055210+05:30",
+  "updated_at_ist": "2027-01-02T19:33:15.823347+05:30",
   "total_movies": 55,
   "movies": [
     {
@@ -114,8 +114,8 @@
       "tmdb_id": 1654912,
       "overview": "Jeson, a struggling police officer investigates a mysterious case and must confront reverse worshippers who travel through society's dark paths.",
       "poster_url": "https://image.tmdb.org/t/p/w500/fuJCtKp5eoNNJR00mzrxKXVAOFZ.jpg",
-      "backdrop_url": "https://image.tmdb.org/t/p/w780/vY2ACX9nu66Mfon6JHRM39OEb1u.jpg",
-      "rating": 6.7
+      "backdrop_url": "https://image.tmdb.org/t/p/w780/yPne5kf6UcYV5Iko7VSmN8UEBK4.jpg",
+      "rating": 6.75
     },
     {
       "id": "alias-rukmini",
@@ -160,7 +160,8 @@
       "overview": "Bala, a young village electrician leading a simple life, is taken on an extraordinary journey of love, fantasy, comedy, adventure, and mystery. As strange events connect his family's past with his village's future, he faces challenges beyond his imagination.",
       "poster_url": "https://image.tmdb.org/t/p/w500/wStqLBFklwph3YnGBRZU1xtBP7P.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/uY7qoHLYLV4rk1holzSWqQs6Bn.jpg",
-      "rating": 0.0
+      "rating": 0.0,
+      "trailer_url": "https://www.youtube.com/watch?v=_CA3bgi9Dz0"
     },
     {
       "id": "sahaa-life-of-sanju",
@@ -180,8 +181,8 @@
       "availability": "streaming",
       "tmdb_id": 1516092,
       "overview": "Sanju's journey from childhood to adulthood takes an emotional turn when he meets a young woman named Sahaa, whose presence awakens nostalgic memories from his past.",
-      "poster_url": "https://image.tmdb.org/t/p/w500/tNnSKWkROW39oxju5nxJF27prMF.jpg",
-      "backdrop_url": "https://image.tmdb.org/t/p/w780/wOFLBp1psWprvzpUEII70G4NQHp.jpg",
+      "poster_url": "https://image.tmdb.org/t/p/w500/3RdemIcNL509579Y5lScq3XIivq.jpg",
+      "backdrop_url": "https://image.tmdb.org/t/p/w780/igl9rCPF0vPZQd1npWitghLuLKs.jpg",
       "rating": 0.0
     },
     {
@@ -1045,7 +1046,7 @@
       "overview": "Inbaraj, a police officer, is forced to come back from retirement when a new case resembles one he closed years ago. This time, he must solve it with a chaotic and troublesome team. As they struggle to work together and deal with the twists and turns of the case, the investigation takes them on a chaotic and unpredictable ride.",
       "poster_url": "https://image.tmdb.org/t/p/w500/1vjVJKpdT6gha7cpkmDJODpk8mU.jpg",
       "backdrop_url": "https://image.tmdb.org/t/p/w780/uCWVDfnITA1vemQ3WlPAafg4F5n.jpg",
-      "rating": 7.845,
+      "rating": 7.767,
       "trailer_url": "https://www.youtube.com/watch?v=1Zydh3CSMYA"
     },
     {
